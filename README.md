@@ -294,23 +294,19 @@ body {
 }
 
 /* ========= ROULETTE ========= */
-.roulette-stage {
-    width: 100%;
-    max-width: 900px;
-}
+.roulette-stage { width: 100%; max-width: 900px; }
 
 .roulette-wheel-wrap {
     display: flex;
     justify-content: center;
-    align-items: center;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     position: relative;
 }
 
 .roulette-wheel-container {
     position: relative;
-    width: 340px;
-    height: 340px;
+    width: 280px;
+    height: 280px;
 }
 
 .roulette-wheel {
@@ -319,29 +315,25 @@ body {
     border-radius: 50%;
     position: relative;
     box-shadow: 
-        0 0 0 8px #1a1a1a,
-        0 0 0 12px var(--gold),
-        0 0 0 16px #1a1a1a,
-        0 0 40px rgba(245,197,66,0.4),
-        inset 0 0 30px rgba(0,0,0,0.5);
-}
-
-.roulette-wheel.spinning {
+        0 0 0 6px #1a1a1a,
+        0 0 0 10px var(--gold),
+        0 0 0 14px #1a1a1a,
+        0 0 30px rgba(245,197,66,0.4);
     transition: transform 6s cubic-bezier(0.17, 0.67, 0.21, 0.99);
 }
 
 .wheel-pointer {
     position: absolute;
-    top: -18px;
+    top: -14px;
     left: 50%;
     transform: translateX(-50%);
     width: 0;
     height: 0;
-    border-left: 14px solid transparent;
-    border-right: 14px solid transparent;
-    border-top: 22px solid var(--gold);
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 20px solid var(--gold);
     z-index: 10;
-    filter: drop-shadow(0 0 8px rgba(245,197,66,0.8));
+    filter: drop-shadow(0 0 6px rgba(245,197,66,0.8));
 }
 
 .wheel-center {
@@ -349,8 +341,8 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 70px;
-    height: 70px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #3a3a3a, #0a0a0a);
     border: 3px solid var(--gold);
@@ -359,12 +351,12 @@ body {
     align-items: center;
     justify-content: center;
     font-weight: 900;
-    font-size: 20px;
+    font-size: 16px;
     color: var(--gold);
-    box-shadow: 0 0 20px rgba(0,0,0,0.8), inset 0 0 10px rgba(245,197,66,0.3);
+    box-shadow: 0 0 15px rgba(0,0,0,0.8);
 }
 
-/* ШАРИК */
+/* Шарик */
 .wheel-ball-orbit {
     position: absolute;
     top: 0;
@@ -375,49 +367,41 @@ body {
     pointer-events: none;
     transition: transform 6s cubic-bezier(0.17, 0.67, 0.21, 0.99);
 }
-.wheel-ball-orbit.spinning {
-    /* transition задаётся динамически */
-}
+
 .wheel-ball {
     position: absolute;
-    top: 8px;
+    top: 6px;
     left: 50%;
     transform: translateX(-50%);
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #ffffff, #c0c0c0 60%, #808080);
     box-shadow: 
-        0 0 8px rgba(255,255,255,0.8),
-        0 0 15px rgba(245,197,66,0.4),
+        0 0 8px rgba(255,255,255,0.9),
+        0 0 15px rgba(245,197,66,0.5),
         inset 0 -2px 3px rgba(0,0,0,0.3);
+    transition: top 1.2s ease-in;
 }
-.wheel-ball::after {
-    content: '';
-    position: absolute;
-    top: 3px;
-    left: 4px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.9);
-    filter: blur(1px);
+.wheel-ball.dropping {
+    top: 50px;
+    transform: translateX(-50%) scale(0.8);
 }
 
 .roulette-result {
     text-align: center;
-    margin-bottom: 20px;
-    padding: 14px;
+    margin-bottom: 16px;
+    padding: 12px;
     background: var(--bg-2);
     border: 1px solid var(--line);
     border-radius: 10px;
 }
 .result-number {
     display: inline-block;
-    min-width: 60px;
-    padding: 8px 16px;
+    min-width: 50px;
+    padding: 6px 14px;
     border-radius: 8px;
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 900;
     margin: 0 8px;
     vertical-align: middle;
@@ -431,26 +415,26 @@ body {
     background: linear-gradient(135deg, #0a3d1f, #0d4a26);
     border: 3px solid var(--gold);
     border-radius: 12px;
-    padding: 12px;
+    padding: 10px;
     box-shadow: inset 0 0 30px rgba(0,0,0,0.5), 0 0 20px rgba(245,197,66,0.2);
 }
 
 .bet-grid {
     display: grid;
-    grid-template-columns: 50px repeat(12, 1fr);
-    gap: 3px;
+    grid-template-columns: 40px repeat(12, 1fr);
+    gap: 2px;
 }
 
 .bet-cell {
     position: relative;
-    height: 48px;
+    height: 42px;
     border: 1px solid rgba(245,197,66,0.4);
-    border-radius: 4px;
+    border-radius: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 15px;
+    font-size: 13px;
     color: white;
     cursor: pointer;
     transition: all 0.15s;
@@ -458,9 +442,9 @@ body {
     overflow: hidden;
 }
 .bet-cell:hover {
-    transform: scale(1.05);
+    transform: scale(1.08);
     z-index: 5;
-    box-shadow: 0 0 15px rgba(245,197,66,0.6);
+    box-shadow: 0 0 12px rgba(245,197,66,0.7);
     border-color: var(--gold);
 }
 .bet-cell.red-cell { background: linear-gradient(135deg, #b91c1c, #dc2626); }
@@ -468,7 +452,7 @@ body {
 .bet-cell.green-cell { background: linear-gradient(135deg, #047857, #059669); }
 .bet-cell.outside-cell { 
     background: rgba(0,0,0,0.3); 
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -478,13 +462,13 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, var(--gold), var(--gold-2));
     border: 2px dashed #1a1a1a;
     color: #1a1a1a;
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 900;
     display: flex;
     align-items: center;
@@ -509,10 +493,10 @@ body {
 
 .bet-cell .payout {
     position: absolute;
-    bottom: 2px;
-    right: 3px;
-    font-size: 8px;
-    color: rgba(255,255,255,0.6);
+    bottom: 1px;
+    right: 2px;
+    font-size: 7px;
+    color: rgba(255,255,255,0.5);
     font-weight: 600;
 }
 
@@ -522,7 +506,7 @@ body {
     border-radius: 8px;
     padding: 12px;
     margin-top: 12px;
-    max-height: 180px;
+    max-height: 160px;
     overflow-y: auto;
 }
 .bets-panel h4 {
@@ -536,26 +520,14 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 6px 8px;
+    padding: 5px 8px;
     background: var(--bg-2);
     border-radius: 6px;
-    margin-bottom: 4px;
-    font-size: 12px;
-    animation: slideIn 0.3s;
+    margin-bottom: 3px;
+    font-size: 11px;
 }
 .bet-item .bet-name { color: var(--text); font-weight: 600; }
 .bet-item .bet-amount { color: var(--gold); font-weight: 800; }
-
-.total-bet-bar {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 12px;
-    background: linear-gradient(135deg, rgba(245,197,66,0.1), rgba(245,197,66,0.05));
-    border: 1px solid var(--gold);
-    border-radius: 8px;
-    margin-top: 8px;
-    font-weight: 800;
-}
 
 /* ========= SCRATCH CARDS ========= */
 .cards-stage { width: 100%; max-width: 700px; }
@@ -829,7 +801,7 @@ body {
     line-height: 1;
     width: 100%;
 }
-.crash-multi.idle { font-size: 28px; background: linear-gradient(135deg, var(--dim), var(--text)); -webkit-background-clip: text; background-clip: text; }
+.crash-multi.idle { font-size: 24px; background: linear-gradient(135deg, var(--dim), var(--text)); -webkit-background-clip: text; background-clip: text; }
 .crash-multi.countdown { font-size: 120px; animation: countPulse 1s ease-in-out infinite; }
 @keyframes countPulse {
     0%, 100% { transform: translate(-50%, -50%) scale(1); }
@@ -885,7 +857,6 @@ body {
 .crash-hist-item.mid { background: rgba(245,197,66,0.15); color: var(--gold); border: 1px solid rgba(245,197,66,0.3); }
 .crash-hist-item.high { background: rgba(22,199,132,0.15); color: var(--green); border: 1px solid rgba(22,199,132,0.3); }
 
-/* Confetti */
 .confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
 .confetti {
     position: absolute;
@@ -897,7 +868,6 @@ body {
     to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
 }
 
-/* Sidebar */
 .sidebar { display: flex; flex-direction: column; gap: 16px; }
 .side-card {
     background: var(--bg-1);
@@ -1154,9 +1124,9 @@ body {
 
         <!-- ROULETTE -->
         <div class="game-view" id="view-roulette">
-            <div class="game-panel" style="grid-template-columns: 340px 1fr;">
+            <div class="game-panel" style="grid-template-columns: 320px 1fr;">
                 <div class="game-sidebar">
-                    <div class="field-label">Сумма фишки</div>
+                    <div class="field-label">Номинал фишки</div>
                     <input type="number" class="field" id="roul-chip" value="100" min="10">
                     <div class="bet-presets">
                         <button class="preset" onclick="setChip(10)">10</button>
@@ -1198,7 +1168,6 @@ body {
                             <div class="roulette-wheel-container">
                                 <div class="wheel-pointer"></div>
                                 <div class="roulette-wheel" id="roul-wheel"></div>
-                                <!-- ШАРИК -->
                                 <div class="wheel-ball-orbit" id="roul-ball-orbit">
                                     <div class="wheel-ball" id="roul-ball"></div>
                                 </div>
@@ -1429,10 +1398,10 @@ function soundClick() { beep(500, 0.05, 'square', 0.05); }
 function soundFlip() { beep(800, 0.08, 'triangle', 0.06); }
 function soundFake() { beep(150, 0.2, 'sawtooth', 0.1); }
 function soundChip() { beep(1200, 0.05, 'sine', 0.08); }
-function soundBallTick() { beep(1800, 0.02, 'sine', 0.04); }
+function soundBallTick() { beep(1800, 0.015, 'sine', 0.03); }
 function soundBallDrop() { 
-    beep(300, 0.1, 'sine', 0.1);
-    setTimeout(() => beep(500, 0.1, 'sine', 0.08), 100);
+    beep(400, 0.08, 'sine', 0.1);
+    setTimeout(() => beep(600, 0.08, 'sine', 0.08), 80);
 }
 function soundTransform() {
     [300, 450, 600, 800, 1000, 1200].forEach((f, i) => {
@@ -1709,7 +1678,6 @@ let roul = {
     bets: {},
     spinning: false,
     currentRotation: 0,
-    ballRotation: 0,
     history: []
 };
 
@@ -1719,7 +1687,6 @@ function buildRouletteWheel() {
     const sliceAngle = 360 / n;
     
     let svg = `<svg viewBox="-170 -170 340 340" style="width:100%;height:100%;transform:rotate(-90deg);">`;
-    
     svg += `<circle cx="0" cy="0" r="165" fill="#1a1a1a" stroke="#f5c542" stroke-width="2"/>`;
     
     ROULETTE_WHEEL_ORDER.forEach((num, i) => {
@@ -1749,22 +1716,10 @@ function buildRouletteWheel() {
         const ty = Math.sin(midAngle) * textR;
         const textRotation = (startAngle + endAngle) / 2 + 90;
         
-        svg += `<text x="${tx}" y="${ty}" 
-                 fill="white" 
-                 font-size="14" 
-                 font-weight="900" 
-                 text-anchor="middle" 
-                 dominant-baseline="middle"
-                 transform="rotate(${textRotation}, ${tx}, ${ty})">${num}</text>`;
+        svg += `<text x="${tx}" y="${ty}" fill="white" font-size="14" font-weight="900" text-anchor="middle" dominant-baseline="middle" transform="rotate(${textRotation}, ${tx}, ${ty})">${num}</text>`;
     });
     
     svg += `<circle cx="0" cy="0" r="55" fill="#0a0a0a" stroke="#f5c542" stroke-width="2"/>`;
-    svg += `<circle cx="0" cy="0" r="45" fill="url(#centerGrad)"/>`;
-    svg += `<defs><radialGradient id="centerGrad">
-        <stop offset="0%" stop-color="#3a3a3a"/>
-        <stop offset="100%" stop-color="#0a0a0a"/>
-    </radialGradient></defs>`;
-    
     svg += `</svg>`;
     wheel.innerHTML = svg;
 }
@@ -1773,89 +1728,66 @@ function buildBetTable() {
     const grid = document.getElementById('bet-grid');
     grid.innerHTML = '';
     
-    const zeroCell = createBetCell({
-        type: 'number',
-        numbers: [0],
-        label: '0',
-        payout: 36,
-        colorClass: 'green-cell',
-        style: 'grid-row: span 3;'
-    });
-    grid.appendChild(zeroCell);
+    // 0
+    grid.appendChild(createBetCell({
+        type: 'number', numbers: [0], label: '0', payout: 36,
+        colorClass: 'green-cell', style: 'grid-row: span 3;'
+    }));
     
+    // Числа 1-36
     for (let col = 0; col < 12; col++) {
         const baseNum = col * 3 + 1;
-        
         const topNum = baseNum + 2;
+        const midNum = baseNum + 1;
+        
         grid.appendChild(createBetCell({
-            type: 'number',
-            numbers: [topNum],
-            label: String(topNum),
-            payout: 36,
+            type: 'number', numbers: [topNum], label: String(topNum), payout: 36,
             colorClass: getColor(topNum) === 'red' ? 'red-cell' : 'black-cell',
             style: 'grid-row: 1;'
         }));
-        
-        const midNum = baseNum + 1;
         grid.appendChild(createBetCell({
-            type: 'number',
-            numbers: [midNum],
-            label: String(midNum),
-            payout: 36,
+            type: 'number', numbers: [midNum], label: String(midNum), payout: 36,
             colorClass: getColor(midNum) === 'red' ? 'red-cell' : 'black-cell',
             style: 'grid-row: 2;'
         }));
-        
         grid.appendChild(createBetCell({
-            type: 'number',
-            numbers: [baseNum],
-            label: String(baseNum),
-            payout: 36,
+            type: 'number', numbers: [baseNum], label: String(baseNum), payout: 36,
             colorClass: getColor(baseNum) === 'red' ? 'red-cell' : 'black-cell',
             style: 'grid-row: 3;'
         }));
     }
     
+    // Колонки 2:1
     for (let row = 0; row < 3; row++) {
         const nums = [];
         for (let col = 0; col < 12; col++) {
             nums.push(col * 3 + 1 + (2 - row));
         }
         grid.appendChild(createBetCell({
-            type: 'column',
-            numbers: nums,
-            label: '2:1',
-            payout: 3,
-            colorClass: 'outside-cell',
-            style: `grid-row: ${row + 1};`
+            type: 'column', numbers: nums, label: '2:1', payout: 3,
+            colorClass: 'outside-cell', style: `grid-row: ${row + 1};`
         }));
     }
     
-    grid.appendChild(createBetCell({
-        type: 'empty',
-        label: '',
-        style: 'grid-row: 4; grid-column: 1;'
-    }));
+    // Пустая ячейка
+    grid.appendChild(createBetCell({ type: 'empty', label: '', style: 'grid-row: 4; grid-column: 1;' }));
     
+    // Дюжины
     for (let d = 0; d < 3; d++) {
         const nums = [];
         for (let i = d * 12 + 1; i <= (d + 1) * 12; i++) nums.push(i);
         grid.appendChild(createBetCell({
-            type: 'dozen',
-            numbers: nums,
-            label: ['1-12', '13-24', '25-36'][d],
-            payout: 3,
+            type: 'dozen', numbers: nums,
+            label: ['1-12', '13-24', '25-36'][d], payout: 3,
             colorClass: 'outside-cell',
             style: `grid-row: 4; grid-column: ${d * 4 + 2} / span 4;`
         }));
     }
     
-    grid.appendChild(createBetCell({
-        type: 'empty',
-        label: '',
-        style: 'grid-row: 5; grid-column: 1;'
-    }));
+    // Пустая ячейка
+    grid.appendChild(createBetCell({ type: 'empty', label: '', style: 'grid-row: 5; grid-column: 1;' }));
     
+    // Внешние ставки
     const outsideBets = [
         { type: 'half', numbers: Array.from({length: 18}, (_, i) => i + 1), label: '1-18', payout: 2, col: '2 / span 2' },
         { type: 'parity', numbers: Array.from({length: 36}, (_, i) => i + 1).filter(n => n % 2 === 0), label: 'ЧЁТ', payout: 2, col: '4 / span 2' },
@@ -1867,10 +1799,7 @@ function buildBetTable() {
     
     outsideBets.forEach(b => {
         grid.appendChild(createBetCell({
-            type: b.type,
-            numbers: b.numbers,
-            label: b.label,
-            payout: b.payout,
+            type: b.type, numbers: b.numbers, label: b.label, payout: b.payout,
             colorClass: b.colorClass || 'outside-cell',
             style: `grid-row: 5; grid-column: ${b.col};`
         }));
@@ -1880,9 +1809,7 @@ function buildBetTable() {
 function createBetCell(config) {
     const cell = document.createElement('div');
     cell.className = 'bet-cell ' + (config.colorClass || '');
-    if (config.style) {
-        cell.style.cssText = config.style;
-    }
+    if (config.style) cell.style.cssText = config.style;
     cell.dataset.type = config.type;
     cell.dataset.numbers = (config.numbers || []).join(',');
     cell.dataset.payout = config.payout || 0;
@@ -1922,7 +1849,6 @@ function placeBet(cell, config) {
     }
     
     updateChipOnCell(cell, roul.bets[betKey].amount);
-    
     soundChip();
     updateRouletteUI();
 }
@@ -1941,12 +1867,8 @@ function updateChipOnCell(cell, amount) {
     }
 }
 
-function setChip(val) {
-    document.getElementById('roul-chip').value = val;
-}
-function setChipMax() {
-    document.getElementById('roul-chip').value = Math.floor(balance);
-}
+function setChip(val) { document.getElementById('roul-chip').value = val; }
+function setChipMax() { document.getElementById('roul-chip').value = Math.floor(balance); }
 
 function clearAllBets() {
     if (roul.spinning) return;
@@ -2027,44 +1949,42 @@ function spinRoulette() {
     const totalRotation = roul.currentRotation + fullSpins * 360 + (finalRotation - (roul.currentRotation % 360));
     
     const wheel = document.getElementById('roul-wheel');
-    wheel.classList.add('spinning');
+    wheel.style.transition = 'transform 6s cubic-bezier(0.17, 0.67, 0.21, 0.99)';
     wheel.style.transform = `rotate(${totalRotation}deg)`;
     roul.currentRotation = totalRotation;
     
-    // === АНИМАЦИЯ ШАРИКА ===
+    // Шарик
     const ballOrbit = document.getElementById('roul-ball-orbit');
-    // Шарик крутится в противоположную сторону быстрее, потом замедляется и падает в тот же сектор
-    const ballFullSpins = 8 + Math.floor(Math.random() * 3); // 8-10 оборотов шарика
-    // Шарик должен остановиться в том же секторе, что и колесо
-    // Но колесо повернулось на totalRotation, а шарик крутится в обратную сторону
-    // Итоговый угол шарика = -(totalRotation) + дополнительные обороты
-    const ballTotalRotation = -(ballFullSpins * 360) + (totalRotation % 360);
+    const ball = document.getElementById('roul-ball');
+    
+    ball.classList.remove('dropping');
+    ball.style.top = '6px';
+    ball.style.transform = 'translateX(-50%) scale(1)';
+    
+    const ballExtraSpins = 8 + Math.floor(Math.random() * 3);
+    const ballTotalRotation = -(ballExtraSpins * 360) + (totalRotation % 360);
     
     ballOrbit.style.transition = 'none';
     ballOrbit.style.transform = `rotate(0deg)`;
     void ballOrbit.offsetWidth;
     ballOrbit.style.transition = 'transform 6s cubic-bezier(0.17, 0.67, 0.21, 0.99)';
     ballOrbit.style.transform = `rotate(${ballTotalRotation}deg)`;
-    roul.ballRotation = ballTotalRotation;
     
-    // Тиканье шарика при вращении
     let tickCount = 0;
     const tickInterval = setInterval(() => {
         soundBallTick();
         tickCount++;
-        if (tickCount > 60) clearInterval(tickInterval);
-    }, 90);
+        if (tickCount > 55) clearInterval(tickInterval);
+    }, 100);
     
-    // Звук падения шарика
     setTimeout(() => {
+        ball.classList.add('dropping');
         soundBallDrop();
-    }, 5200);
+    }, 4800);
     
     setTimeout(() => {
         clearInterval(tickInterval);
         roul.spinning = false;
-        wheel.classList.remove('spinning');
-        
         processRouletteResult(winNumber, winColor);
     }, 6200);
 }
