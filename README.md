@@ -3,1683 +3,2811 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>СтройРасчёт — Калькуляторы для строительства</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.min.css">
+<title>GOLD ROOM — Casino</title>
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f5f5f5; color: #1a1a1a; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, h4, button, input, select, label, span, p, div, a { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; user-select: none; }
 
-  .site-header { background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 50; }
-  .header-top { background: #ff6600; color: #ffffff; padding: 0.5rem 0; font-size: 0.75rem; }
-  .header-main { padding: 1rem 0; }
-  .nav-link { padding: 0.5rem 1rem; color: #666; font-size: 0.875rem; font-weight: 500; border-radius: 6px; transition: all 0.15s; cursor: pointer; border: none; background: transparent; }
-  .nav-link:hover { color: #ff6600; }
-  .nav-link.active { color: #ff6600; }
+:root {
+    --bg-0: #0a0e1a;
+    --bg-1: #111827;
+    --bg-2: #1a2234;
+    --bg-3: #243049;
+    --line: #2a3550;
+    --text: #e8ecf4;
+    --dim: #7a8599;
+    --gold: #f5c542;
+    --gold-2: #e0a82e;
+    --green: #16c784;
+    --red: #ea3943;
+    --blue: #3b82f6;
+    --purple: #a855f7;
+}
 
-  .cart-btn { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.125rem; background: #ff6600; color: #ffffff; border: none; border-radius: 8px; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.15s; font-family: inherit; }
-  .cart-btn:hover { background: #e65c00; }
-  .cart-btn .cart-count { position: absolute; top: -6px; right: -6px; background: #1a1a1a; color: #ffffff; font-size: 0.6875rem; font-weight: 700; min-width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 0 5px; border: 2px solid #ffffff; }
-  .cart-btn .cart-count.hidden { display: none; }
+html, body { height: 100%; }
+body {
+    background: var(--bg-0);
+    color: var(--text);
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 20% 0%, rgba(245,197,66,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 100%, rgba(59,130,246,0.05) 0%, transparent 50%);
+}
 
-  .page { display: none; }
-  .page.active { display: block; }
-
-  .breadcrumbs { padding: 1rem 0; font-size: 0.8125rem; color: #999; }
-  .breadcrumbs a { color: #666; text-decoration: none; cursor: pointer; }
-  .breadcrumbs a:hover { color: #ff6600; }
-  .breadcrumbs span { margin: 0 0.5rem; }
-
-  .product-card { background: #ffffff; border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; cursor: pointer; transition: all 0.2s; }
-  .product-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-color: #ff6600; }
-  .product-card-img { width: 100%; height: 180px; background: #fafafa; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-  .product-card-img svg { max-width: 100%; max-height: 100%; }
-  .product-card-body { padding: 1rem; }
-  .product-card-num { font-size: 0.6875rem; color: #999; font-weight: 500; margin-bottom: 0.5rem; }
-  .product-card h3 { font-size: 0.9375rem; font-weight: 600; margin: 0 0 0.5rem; color: #1a1a1a; line-height: 1.3; }
-  .product-card p { font-size: 0.8125rem; color: #666; margin: 0 0 1rem; line-height: 1.5; }
-  .product-card-btn { width: 100%; padding: 0.625rem; background: #ff6600; color: #ffffff; border: none; border-radius: 6px; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
-  .product-card-btn:hover { background: #e65c00; }
-
-  .form-label { display: block; font-size: 0.8125rem; font-weight: 500; color: #333; margin-bottom: 0.375rem; }
-  .form-input { width: 100%; padding: 0.75rem; background: #ffffff; border: 1px solid #e5e5e5; border-radius: 6px; color: #1a1a1a; font-size: 0.9375rem; transition: border-color 0.15s; font-family: inherit; }
-  .form-input:focus { outline: none; border-color: #ff6600; }
-  .form-input::placeholder { color: #999; }
-  select.form-input option { background: #fff; color: #1a1a1a; }
-
-  .btn-primary { width: 100%; padding: 0.875rem 1rem; background: #ff6600; color: #ffffff; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.15s; font-family: inherit; }
-  .btn-primary:hover { background: #e65c00; }
-
-  .btn-secondary { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.625rem 1.25rem; background: #ffffff; border: 1px solid #e5e5e5; border-radius: 6px; color: #333; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-  .btn-secondary:hover { border-color: #ff6600; color: #ff6600; }
-
-  .btn-danger { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.625rem 1.25rem; background: #ffffff; border: 1px solid #e5e5e5; border-radius: 6px; color: #d32f2f; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-  .btn-danger:hover { background: #fef2f2; border-color: #d32f2f; }
-
-  .btn-cart-add { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.75rem 1rem; background: #ffffff; border: 2px solid #ff6600; border-radius: 6px; color: #ff6600; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: all 0.15s; font-family: inherit; margin-top: 0.75rem; }
-  .btn-cart-add:hover { background: #ff6600; color: #ffffff; }
-
-  .result-card { background: #ffffff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; }
-  .result-label { font-size: 0.75rem; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
-  .result-value { font-size: 2.5rem; font-weight: 700; color: #1a1a1a; line-height: 1; letter-spacing: -0.02em; }
-  .result-unit { font-size: 1.125rem; color: #666; font-weight: 500; margin-left: 0.25rem; }
-  .result-detail { font-size: 0.875rem; color: #666; margin-top: 0.75rem; line-height: 1.5; }
-  .result-price { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid #f5f5f5; display: flex; justify-content: space-between; align-items: baseline; }
-  .result-price-label { font-size: 0.9375rem; color: #666; font-weight: 500; }
-  .result-price-value { font-size: 2rem; font-weight: 700; color: #ff6600; letter-spacing: -0.02em; }
-
-  .estimate-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
-  .estimate-row input { padding: 0.625rem; background: #ffffff; border: 1px solid #e5e5e5; border-radius: 6px; color: #1a1a1a; font-size: 0.875rem; font-family: inherit; }
-  .estimate-row input:focus { outline: none; border-color: #ff6600; }
-  .estimate-row .remove-btn { width: 36px; height: 36px; border-radius: 6px; background: transparent; border: 1px solid #e5e5e5; color: #999; cursor: pointer; font-size: 1.125rem; display: flex; align-items: center; justify-content: center; }
-  .estimate-row .remove-btn:hover { background: #fef2f2; border-color: #d32f2f; color: #d32f2f; }
-
-  .history-item { background: #ffffff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
-  .history-type { font-size: 0.6875rem; font-weight: 600; color: #ff6600; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.25rem 0.625rem; background: #fff5f0; border-radius: 4px; white-space: nowrap; }
-  .history-text { flex: 1; font-size: 0.875rem; color: #333; min-width: 0; }
-  .history-date { font-size: 0.75rem; color: #999; white-space: nowrap; }
-
-  .cart-item { background: #ffffff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 1.25rem; display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem; align-items: center; }
-  .cart-item-img { width: 80px; height: 80px; background: #fafafa; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0.5rem; flex-shrink: 0; }
-  .cart-item-img svg { width: 100%; height: 100%; }
-  .cart-item-info { min-width: 0; }
-  .cart-item-num { font-size: 0.6875rem; color: #999; margin-bottom: 0.25rem; }
-  .cart-item-title { font-size: 1rem; font-weight: 600; color: #1a1a1a; margin-bottom: 0.25rem; }
-  .cart-item-desc { font-size: 0.8125rem; color: #666; line-height: 1.4; }
-  .cart-item-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem; }
-  .cart-item-price { font-size: 1.25rem; font-weight: 700; color: #ff6600; white-space: nowrap; }
-  .qty-control { display: inline-flex; align-items: center; border: 1px solid #e5e5e5; border-radius: 6px; overflow: hidden; }
-  .qty-btn { width: 32px; height: 32px; background: #ffffff; border: none; color: #333; font-size: 1.125rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .qty-btn:hover { background: #f5f5f5; }
-  .qty-value { min-width: 40px; height: 32px; padding: 0 0.5rem; background: #ffffff; border-left: 1px solid #e5e5e5; border-right: 1px solid #e5e5e5; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 600; }
-  .cart-item-remove { background: transparent; border: none; color: #999; font-size: 0.8125rem; cursor: pointer; padding: 0.25rem 0.5rem; }
-  .cart-item-remove:hover { color: #d32f2f; }
-
-  .cart-summary { background: #ffffff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 1.5rem; position: sticky; top: 140px; }
-  .cart-summary-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem; color: #1a1a1a; }
-  .cart-summary-row { display: flex; justify-content: space-between; padding: 0.5rem 0; font-size: 0.875rem; color: #666; }
-  .cart-summary-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1rem; margin-top: 0.5rem; border-top: 2px solid #f5f5f5; }
-  .cart-summary-total-label { font-size: 1rem; font-weight: 600; color: #1a1a1a; }
-  .cart-summary-total-value { font-size: 1.75rem; font-weight: 700; color: #ff6600; }
-
-  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; display: none; align-items: center; justify-content: center; padding: 1rem; }
-  .modal-overlay.show { display: flex; }
-  .modal-box { background: #ffffff; border-radius: 8px; padding: 2rem; max-width: 420px; width: 100%; }
-  .modal-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; color: #1a1a1a; }
-  .modal-text { color: #666; font-size: 0.875rem; line-height: 1.5; margin-bottom: 1.5rem; }
-  .modal-actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
-
-  .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px); background: #1a1a1a; color: #ffffff; padding: 0.875rem 1.5rem; border-radius: 8px; font-size: 0.875rem; font-weight: 500; z-index: 200; transition: transform 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-  .toast.show { transform: translateX(-50%) translateY(0); }
-
-  .section-heading { font-size: 1.125rem; font-weight: 600; color: #1a1a1a; margin: 2rem 0 1rem; }
-
-  /* ===== РЕДАКТОР ===== */
-  .editor-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 1rem; }
-  @media (max-width: 900px) { .editor-wrap { grid-template-columns: 1fr; } }
-
-  .editor-canvas {
-    background: #ffffff;
-    border: 2px solid #e5e5e5;
-    border-radius: 8px;
-    overflow: hidden;
-    position: relative;
-    aspect-ratio: 4/3;
-    touch-action: none;
-  }
-  .editor-canvas.mode-draw { cursor: crosshair; }
-  .editor-canvas.mode-select { cursor: pointer; }
-  .editor-canvas.mode-delete { cursor: not-allowed; }
-
-  .editor-canvas svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  .editor-toolbar {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .tool-btn {
-    padding: 0.5rem 0.875rem;
-    background: #ffffff;
-    border: 1px solid #e5e5e5;
-    border-radius: 6px;
-    color: #333;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-family: inherit;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-  }
-  .tool-btn:hover { border-color: #ff6600; color: #ff6600; }
-  .tool-btn.active { background: #ff6600; color: #ffffff; border-color: #ff6600; }
-
-  .editor-panel {
-    background: #ffffff;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-    padding: 1rem;
-    max-height: 600px;
-    overflow-y: auto;
-  }
-  .editor-panel-title { font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.75rem; color: #1a1a1a; }
-
-  .wall-item {
-    background: #fafafa;
-    border: 1px solid #e5e5e5;
-    border-radius: 6px;
-    padding: 0.75rem;
-    margin-bottom: 0.5rem;
-    transition: all 0.15s;
-  }
-  .wall-item:hover { border-color: #ff6600; }
-  .wall-item.selected { border-color: #ff6600; background: #fff5f0; box-shadow: 0 0 0 2px rgba(255,102,0,0.15); }
-  .wall-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
-  .wall-item-title { font-size: 0.8125rem; font-weight: 600; color: #1a1a1a; }
-  .wall-item-del { background: transparent; border: none; color: #999; cursor: pointer; font-size: 1rem; padding: 0.125rem 0.375rem; border-radius: 4px; }
-  .wall-item-del:hover { background: #fef2f2; color: #d32f2f; }
-  .wall-item-info { font-size: 0.75rem; color: #666; line-height: 1.4; }
-  .wall-item-price { font-size: 0.875rem; font-weight: 600; color: #ff6600; margin-top: 0.25rem; }
-
-  .editor-summary {
-    background: #fff5f0;
-    border: 1px solid #ffd9b8;
-    border-radius: 6px;
-    padding: 0.875rem;
-    margin-top: 1rem;
-  }
-  .editor-summary-row { display: flex; justify-content: space-between; font-size: 0.8125rem; color: #666; padding: 0.25rem 0; }
-  .editor-summary-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.5rem; margin-top: 0.5rem; border-top: 1px solid #ffd9b8; }
-  .editor-summary-total-label { font-size: 0.875rem; font-weight: 600; color: #1a1a1a; }
-  .editor-summary-total-value { font-size: 1.25rem; font-weight: 700; color: #ff6600; }
-
-  .hint-box {
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
-    border-radius: 6px;
-    padding: 0.75rem;
-    font-size: 0.8125rem;
-    color: #0369a1;
-    line-height: 1.5;
-    margin-bottom: 1rem;
-  }
-  .hint-box strong { color: #075985; }
-
-  .status-bar {
+.top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 0.5rem;
-    padding: 0.5rem 0.75rem;
-    background: #fafafa;
-    border: 1px solid #e5e5e5;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    color: #666;
-  }
-  .status-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-  }
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #d1d5db;
-  }
-  .status-dot.active { background: #10b981; animation: pulse 1.5s infinite; }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-  }
+    padding: 14px 28px;
+    background: rgba(17,24,39,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: 1px; }
+.logo-mark {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, #f5c542, #b8860b);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; color: #1a1a1a;
+    box-shadow: 0 0 20px rgba(245,197,66,0.4);
+    font-size: 18px;
+}
+.logo-text { background: linear-gradient(90deg, #f5c542, #fff3b0); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-  @media (max-width: 768px) {
-    .cart-item { grid-template-columns: 1fr; gap: 1rem; }
-    .cart-item-img { width: 100%; height: 120px; }
-    .cart-item-controls { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; }
-  }
-  @media (max-width: 640px) {
-    .estimate-row { grid-template-columns: 1fr 1fr; }
-    .estimate-row input:first-child { grid-column: 1 / -1; }
-    .estimate-row .remove-btn { grid-column: 1 / -1; justify-self: end; }
-    .result-value { font-size: 2rem; }
-  }
+.user-block { display: flex; gap: 10px; align-items: center; }
+.balance {
+    display: flex; align-items: center;
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 4px 8px 14px;
+    gap: 8px; font-weight: 600;
+}
+.balance-amount { color: var(--gold); font-variant-numeric: tabular-nums; }
+.btn-deposit {
+    background: linear-gradient(135deg, var(--green), #0ea572);
+    color: white; border: none; padding: 8px 16px;
+    border-radius: 6px; font-weight: 700; cursor: pointer;
+    font-size: 13px; letter-spacing: 0.3px;
+}
+.btn-deposit:hover { filter: brightness(1.1); }
+.avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #a855f7);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; cursor: pointer;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    padding: 20px 28px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+@media (max-width: 1000px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+}
+
+.main-col { min-width: 0; }
+
+.game-tabs {
+    display: flex; gap: 8px;
+    background: var(--bg-1); padding: 8px;
+    border-radius: 12px; border: 1px solid var(--line);
+    margin-bottom: 20px; overflow-x: auto;
+}
+.tab {
+    flex: 1; min-width: 110px;
+    background: transparent; border: none; color: var(--dim);
+    padding: 12px 16px; border-radius: 8px; cursor: pointer;
+    font-weight: 600; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; transition: all 0.2s; white-space: nowrap;
+}
+.tab:hover { color: var(--text); background: var(--bg-2); }
+.tab.active {
+    background: linear-gradient(135deg, var(--bg-3), var(--bg-2));
+    color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
+}
+.tab-icon { font-size: 18px; }
+
+.game-view { display: none; }
+.game-view.active { display: block; animation: fadeIn 0.3s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.game-panel {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+}
+@media (max-width: 850px) {
+    .game-panel { grid-template-columns: 1fr; }
+}
+
+.game-sidebar { padding: 24px; background: var(--bg-2); border-right: 1px solid var(--line); }
+.game-stage {
+    padding: 32px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 500px; position: relative;
+}
+
+.field-label {
+    font-size: 11px; color: var(--dim);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 6px; font-weight: 600;
+}
+.field {
+    background: var(--bg-0); border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px 12px;
+    color: var(--text); font-size: 15px; width: 100%;
+    font-weight: 600; font-family: inherit;
+    margin-bottom: 14px; outline: none;
+    transition: border-color 0.15s;
+}
+.field:focus { border-color: var(--gold); }
+
+.bet-presets {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 6px; margin-bottom: 14px;
+}
+.preset {
+    background: var(--bg-0); border: 1px solid var(--line);
+    color: var(--dim); padding: 8px; border-radius: 6px;
+    cursor: pointer; font-size: 12px; font-weight: 600;
+    transition: 0.15s;
+}
+.preset:hover { color: var(--text); border-color: var(--gold); }
+
+.btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    color: #1a1a1a; border: none; padding: 14px;
+    border-radius: 8px; font-weight: 800; font-size: 15px;
+    cursor: pointer; letter-spacing: 0.5px;
+    text-transform: uppercase; transition: 0.2s;
+    box-shadow: 0 4px 14px rgba(245,197,66,0.25);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(245,197,66,0.35); }
+.btn-primary:disabled { background: var(--bg-3); color: var(--dim); cursor: not-allowed; box-shadow: none; transform: none; }
+
+.btn-green { background: linear-gradient(135deg, var(--green), #0ea572); color: white; }
+.btn-red { background: linear-gradient(135deg, var(--red), #b91c1c); color: white; }
+
+.info-row {
+    display: flex; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid var(--line);
+    font-size: 13px;
+}
+.info-row:last-child { border-bottom: none; }
+.info-row .k { color: var(--dim); }
+.info-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.info-row .v.gold { color: var(--gold); }
+.info-row .v.green { color: var(--green); }
+
+/* ========= MINES ========= */
+.mines-board {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 8px; width: 100%; max-width: 420px;
+}
+.mine-tile {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--bg-3), var(--bg-2));
+    border: 1px solid var(--line); border-radius: 10px;
+    cursor: pointer; position: relative;
+    transition: transform 0.15s, border-color 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+}
+.mine-tile::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent 60%);
+}
+.mine-tile:hover:not(.revealed) {
+    transform: translateY(-2px); border-color: var(--gold);
+    box-shadow: 0 4px 12px rgba(245,197,66,0.2);
+}
+.mine-tile.revealed { cursor: default; animation: reveal 0.4s; }
+@keyframes reveal {
+    0% { transform: scale(0.8) rotateY(0); }
+    50% { transform: scale(1.05) rotateY(90deg); }
+    100% { transform: scale(1) rotateY(0); }
+}
+.mine-tile.gem {
+    background: linear-gradient(135deg, #0ea572, #16c784);
+    border-color: #16c784;
+    box-shadow: 0 0 20px rgba(22,199,132,0.4);
+}
+.mine-tile.bomb {
+    background: linear-gradient(135deg, #b91c1c, #ea3943);
+    border-color: #ea3943;
+    box-shadow: 0 0 20px rgba(234,57,67,0.5);
+    animation: bombExplode 0.5s;
+}
+@keyframes bombExplode {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.15) rotate(-3deg); }
+    50% { transform: scale(0.95) rotate(3deg); }
+    75% { transform: scale(1.05); }
+}
+.mine-tile svg { width: 55%; height: 55%; position: relative; z-index: 1; }
+
+/* ========= DICE ========= */
+.dice-stage { width: 100%; max-width: 500px; text-align: center; }
+.dice-result-box { margin-bottom: 40px; }
+.dice-number {
+    font-size: 120px; font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(135deg, var(--gold), #fff3b0);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; line-height: 1;
+    transition: transform 0.3s;
+}
+.dice-number.rolling { animation: diceRoll 0.6s; }
+@keyframes diceRoll {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2) rotate(-5deg); }
+    50% { transform: scale(0.9) rotate(5deg); }
+    75% { transform: scale(1.1); }
+}
+.dice-number.win { background: linear-gradient(135deg, var(--green), #0ea572); -webkit-background-clip: text; background-clip: text; }
+.dice-number.lose { background: linear-gradient(135deg, var(--red), #b91c1c); -webkit-background-clip: text; background-clip: text; }
+
+.dice-choices {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 12px; margin-bottom: 30px;
+}
+.dice-choice {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--bg-3), var(--bg-2));
+    border: 2px solid var(--line); border-radius: 12px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 900; color: var(--text);
+    transition: all 0.2s; position: relative; overflow: hidden;
+}
+.dice-choice::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1), transparent 60%);
+}
+.dice-choice:hover {
+    transform: translateY(-4px); border-color: var(--gold);
+    box-shadow: 0 6px 20px rgba(245,197,66,0.3);
+}
+.dice-choice.selected {
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    color: #1a1a1a; border-color: var(--gold);
+    box-shadow: 0 0 30px rgba(245,197,66,0.5);
+}
+
+.dice-info-box {
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 20px; margin-top: 20px;
+}
+
+/* ========= ROULETTE ========= */
+.roulette-stage {
+    width: 100%;
+    max-width: 900px;
+}
+
+.roulette-wheel-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.roulette-wheel-container {
+    position: relative;
+    width: 340px;
+    height: 340px;
+}
+
+.roulette-wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 
+        0 0 0 8px #1a1a1a,
+        0 0 0 12px var(--gold),
+        0 0 0 16px #1a1a1a,
+        0 0 40px rgba(245,197,66,0.4),
+        inset 0 0 30px rgba(0,0,0,0.5);
+}
+
+.roulette-wheel.spinning {
+    transition: transform 6s cubic-bezier(0.17, 0.67, 0.21, 0.99);
+}
+
+.wheel-pointer {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 22px solid var(--gold);
+    z-index: 10;
+    filter: drop-shadow(0 0 8px rgba(245,197,66,0.8));
+}
+
+.wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #3a3a3a, #0a0a0a);
+    border: 3px solid var(--gold);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--gold);
+    box-shadow: 0 0 20px rgba(0,0,0,0.8), inset 0 0 10px rgba(245,197,66,0.3);
+}
+
+/* ШАРИК */
+.wheel-ball-orbit {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 6;
+    pointer-events: none;
+    transition: transform 6s cubic-bezier(0.17, 0.67, 0.21, 0.99);
+}
+.wheel-ball-orbit.spinning {
+    /* transition задаётся динамически */
+}
+.wheel-ball {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff, #c0c0c0 60%, #808080);
+    box-shadow: 
+        0 0 8px rgba(255,255,255,0.8),
+        0 0 15px rgba(245,197,66,0.4),
+        inset 0 -2px 3px rgba(0,0,0,0.3);
+}
+.wheel-ball::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    filter: blur(1px);
+}
+
+.roulette-result {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 14px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.result-number {
+    display: inline-block;
+    min-width: 60px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 32px;
+    font-weight: 900;
+    margin: 0 8px;
+    vertical-align: middle;
+}
+.result-number.red { background: linear-gradient(135deg, #b91c1c, #ea3943); color: white; }
+.result-number.black { background: linear-gradient(135deg, #1f2937, #374151); color: white; }
+.result-number.green { background: linear-gradient(135deg, #047857, #16c784); color: white; }
+
+/* БЕТ-СТОЛ */
+.bet-table {
+    background: linear-gradient(135deg, #0a3d1f, #0d4a26);
+    border: 3px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.5), 0 0 20px rgba(245,197,66,0.2);
+}
+
+.bet-grid {
+    display: grid;
+    grid-template-columns: 50px repeat(12, 1fr);
+    gap: 3px;
+}
+
+.bet-cell {
+    position: relative;
+    height: 48px;
+    border: 1px solid rgba(245,197,66,0.4);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: transparent;
+    overflow: hidden;
+}
+.bet-cell:hover {
+    transform: scale(1.05);
+    z-index: 5;
+    box-shadow: 0 0 15px rgba(245,197,66,0.6);
+    border-color: var(--gold);
+}
+.bet-cell.red-cell { background: linear-gradient(135deg, #b91c1c, #dc2626); }
+.bet-cell.black-cell { background: linear-gradient(135deg, #1f2937, #374151); }
+.bet-cell.green-cell { background: linear-gradient(135deg, #047857, #059669); }
+.bet-cell.outside-cell { 
+    background: rgba(0,0,0,0.3); 
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bet-cell .chip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--gold), var(--gold-2));
+    border: 2px dashed #1a1a1a;
+    color: #1a1a1a;
+    font-size: 9px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    z-index: 2;
+    animation: chipDrop 0.3s;
+}
+@keyframes chipDrop {
+    0% { transform: translate(-50%, -200%) scale(0.5); opacity: 0; }
+    60% { transform: translate(-50%, -40%) scale(1.1); }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.bet-cell.winning {
+    animation: winFlash 0.6s ease-in-out 3;
+}
+@keyframes winFlash {
+    0%, 100% { box-shadow: 0 0 15px rgba(245,197,66,0.6); }
+    50% { box-shadow: 0 0 40px rgba(245,197,66,1), 0 0 60px rgba(22,199,132,0.8); }
+}
+
+.bet-cell .payout {
+    position: absolute;
+    bottom: 2px;
+    right: 3px;
+    font-size: 8px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+}
+
+.bets-panel {
+    background: var(--bg-0);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+.bets-panel h4 {
+    font-size: 11px;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+.bet-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    background: var(--bg-2);
+    border-radius: 6px;
+    margin-bottom: 4px;
+    font-size: 12px;
+    animation: slideIn 0.3s;
+}
+.bet-item .bet-name { color: var(--text); font-weight: 600; }
+.bet-item .bet-amount { color: var(--gold); font-weight: 800; }
+
+.total-bet-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: linear-gradient(135deg, rgba(245,197,66,0.1), rgba(245,197,66,0.05));
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    margin-top: 8px;
+    font-weight: 800;
+}
+
+/* ========= SCRATCH CARDS ========= */
+.cards-stage { width: 100%; max-width: 700px; }
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: var(--bg-2);
+    border-radius: 16px;
+    border: 1px solid var(--line);
+}
+
+.scratch-card {
+    aspect-ratio: 3/4;
+    perspective: 1000px;
+    cursor: pointer;
+    position: relative;
+    transition: opacity 0.3s, filter 0.3s;
+}
+.scratch-card.disabled {
+    cursor: not-allowed;
+    opacity: 0.35;
+    filter: grayscale(0.7) brightness(0.6);
+    pointer-events: none;
+}
+.scratch-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+.scratch-card.flipped .scratch-inner { transform: rotateY(180deg); }
+
+.scratch-card.fake-flip .scratch-inner {
+    animation: fakeFlipSequence 2.4s ease-in-out forwards;
+}
+@keyframes fakeFlipSequence {
+    0%   { transform: rotateY(0); }
+    20%  { transform: rotateY(180deg); }
+    55%  { transform: rotateY(180deg); }
+    75%  { transform: rotateY(360deg); }
+    100% { transform: rotateY(540deg); }
+}
+
+.scratch-face, .scratch-back {
+    position: absolute; inset: 0;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center; justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+}
+.scratch-back {
+    background: repeating-linear-gradient(45deg, #2a3550 0, #2a3550 8px, #1f2937 8px, #1f2937 16px);
+    border: 2px solid var(--gold);
+    box-shadow: inset 0 0 0 3px var(--bg-1), 0 0 15px rgba(245,197,66,0.2);
+}
+.scratch-back::before {
+    content: 'GR';
+    font-size: 28px; font-weight: 900;
+    color: var(--gold); letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(245,197,66,0.5);
+}
+.scratch-back::after {
+    content: ''; position: absolute; inset: 6px;
+    border: 1px dashed rgba(245,197,66,0.4);
+    border-radius: 8px;
+}
+.scratch-card:hover:not(.flipped):not(.fake-flip):not(.disabled):not(.transforming) .scratch-back {
+    border-color: #fff3b0;
+    box-shadow: inset 0 0 0 3px var(--bg-1), 0 0 25px rgba(245,197,66,0.5);
+}
+
+.scratch-face {
+    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+    border: 2px solid var(--line);
+    transform: rotateY(180deg);
+    padding: 8px;
+    transition: border-color 0.3s, box-shadow 0.3s, background 0.4s;
+}
+.scratch-face img {
+    width: 60%; height: 60%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+    transition: transform 0.3s, filter 0.3s;
+}
+.scratch-face .prize-label {
+    font-size: 10px; color: var(--dim);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 4px; font-weight: 700;
+    transition: color 0.3s;
+}
+.scratch-face .prize-multi {
+    font-size: 14px; font-weight: 900;
+    color: var(--gold); margin-top: 2px;
+    transition: color 0.3s;
+}
+
+.scratch-card.fake-reveal { animation: fakeShake 0.6s; }
+.scratch-card.fake-reveal .scratch-face {
+    border-color: var(--red) !important;
+    box-shadow: 0 0 30px rgba(234,57,67,0.6) !important;
+    background: linear-gradient(135deg, #2a1414, #3a1a1a);
+}
+.scratch-card.fake-reveal .scratch-face img {
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)) saturate(0.5) brightness(0.7);
+}
+.scratch-card.fake-reveal .scratch-face .prize-label { color: var(--red); }
+.scratch-card.fake-reveal .scratch-face .prize-multi { color: var(--red); }
+@keyframes fakeShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px) rotate(-2deg); }
+    40% { transform: translateX(8px) rotate(2deg); }
+    60% { transform: translateX(-5px) rotate(-1deg); }
+    80% { transform: translateX(5px) rotate(1deg); }
+}
+
+.scratch-card.transforming .scratch-face { animation: magicTransform 1.2s ease-in-out; }
+@keyframes magicTransform {
+    0% { border-color: var(--red); box-shadow: 0 0 30px rgba(234,57,67,0.6); background: linear-gradient(135deg, #2a1414, #3a1a1a); transform: rotateY(180deg) scale(1); }
+    20% { transform: rotateY(180deg) scale(0.9); filter: blur(2px) brightness(2); }
+    40% { border-color: var(--gold); box-shadow: 0 0 60px rgba(245,197,66,0.9); background: linear-gradient(135deg, #3a2a10, #4a3520); transform: rotateY(180deg) scale(1.15); filter: blur(0) brightness(1.5); }
+    60% { transform: rotateY(180deg) scale(1.1); filter: brightness(1.3); }
+    80% { transform: rotateY(180deg) scale(1.05); }
+    100% { border-color: var(--gold); box-shadow: 0 0 60px rgba(245,197,66,1), 0 0 100px rgba(245,197,66,0.5); background: linear-gradient(135deg, var(--bg-2), var(--bg-3)); transform: rotateY(180deg) scale(1); filter: brightness(1); }
+}
+
+.scratch-card.transforming .scratch-face img { animation: imgTransform 1.2s ease-in-out; }
+@keyframes imgTransform {
+    0% { transform: scale(1) rotate(0); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)) saturate(0.5) brightness(0.7); }
+    30% { transform: scale(0.5) rotate(-180deg); filter: blur(8px) brightness(3); opacity: 0.3; }
+    50% { transform: scale(0.2) rotate(-360deg); filter: blur(12px) brightness(5); opacity: 0; }
+    70% { transform: scale(0.5) rotate(-540deg); filter: blur(8px) brightness(3); opacity: 0.5; }
+    100% { transform: scale(1) rotate(-720deg); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)) saturate(1) brightness(1); opacity: 1; }
+}
+
+.scratch-card.matched .scratch-face {
+    border-color: var(--gold);
+    box-shadow: 0 0 30px rgba(245,197,66,0.6);
+    animation: matchPulse 1.2s infinite;
+}
+.scratch-card.matched .scratch-face img { animation: matchBounce 0.6s; }
+@keyframes matchPulse {
+    0%, 100% { box-shadow: 0 0 30px rgba(245,197,66,0.6); }
+    50% { box-shadow: 0 0 50px rgba(245,197,66,1); }
+}
+@keyframes matchBounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.3) rotate(-10deg); }
+    60% { transform: scale(0.9) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+.scratch-card.grand-win .scratch-face {
+    border-color: var(--gold);
+    box-shadow: 0 0 60px rgba(245,197,66,1), 0 0 100px rgba(245,197,66,0.5);
+    animation: grandGlow 1s infinite;
+}
+@keyframes grandGlow {
+    0%, 100% { box-shadow: 0 0 60px rgba(245,197,66,1), 0 0 100px rgba(245,197,66,0.5); }
+    50% { box-shadow: 0 0 80px rgba(245,197,66,1), 0 0 150px rgba(245,197,66,0.8); }
+}
+
+.match-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 14px;
+    background: var(--bg-2);
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    align-items: center;
+}
+.match-bar-label {
+    font-size: 11px;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-right: 8px;
+}
+.match-dot {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--bg-0);
+    border: 2px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--dim);
+    transition: all 0.3s;
+    position: relative;
+}
+.match-dot.filled {
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    border-color: var(--gold);
+    color: #1a1a1a;
+    box-shadow: 0 0 18px rgba(245,197,66,0.6);
+    animation: dotPop 0.5s;
+}
+.match-dot.filled::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    opacity: 0.4;
+    animation: ringPulse 1.5s infinite;
+}
+@keyframes ringPulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.15); opacity: 0; }
+}
+@keyframes dotPop {
+    0% { transform: scale(0.3) rotate(-180deg); }
+    60% { transform: scale(1.25) rotate(10deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+.legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 16px;
+    background: var(--bg-2);
+    border-radius: 10px;
+    border: 1px solid var(--line);
+}
+.legend-item {
+    display: flex; align-items: center;
+    gap: 10px; padding: 6px;
+    border-radius: 6px;
+}
+.legend-item img { width: 36px; height: 36px; object-fit: contain; }
+.legend-item .n { font-size: 12px; color: var(--dim); }
+.legend-item .m { font-size: 13px; font-weight: 800; color: var(--gold); }
+
+/* ========= CRASH ========= */
+.crash-stage { width: 100%; max-width: 700px; position: relative; }
+.crash-display {
+    position: relative;
+    height: 340px;
+    background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+.crash-canvas { width: 100%; height: 100%; display: block; }
+.crash-multi {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 84px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(135deg, var(--gold), #fff3b0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    pointer-events: none;
+    z-index: 2;
+    text-align: center;
+    line-height: 1;
+    width: 100%;
+}
+.crash-multi.idle { font-size: 28px; background: linear-gradient(135deg, var(--dim), var(--text)); -webkit-background-clip: text; background-clip: text; }
+.crash-multi.countdown { font-size: 120px; animation: countPulse 1s ease-in-out infinite; }
+@keyframes countPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+.crash-multi.flying { background: linear-gradient(135deg, var(--green), #0ea572); -webkit-background-clip: text; background-clip: text; }
+.crash-multi.crashed { background: linear-gradient(135deg, var(--red), #b91c1c); -webkit-background-clip: text; background-clip: text; animation: crashShake 0.5s; }
+@keyframes crashShake {
+    0%, 100% { transform: translate(-50%, -50%); }
+    20% { transform: translate(-52%, -48%); }
+    40% { transform: translate(-48%, -52%); }
+    60% { transform: translate(-52%, -52%); }
+    80% { transform: translate(-48%, -48%); }
+}
+.crash-status {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 12px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 2;
+    backdrop-filter: blur(4px);
+}
+.crash-status.idle { color: var(--dim); }
+.crash-status.countdown { color: var(--gold); }
+.crash-status.flying { color: var(--green); }
+.crash-status.crashed { color: var(--red); }
+
+.crash-history {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 12px;
+    background: var(--bg-2);
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    min-height: 50px;
+}
+.crash-hist-item {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+.crash-hist-item.low { background: rgba(234,57,67,0.15); color: var(--red); border: 1px solid rgba(234,57,67,0.3); }
+.crash-hist-item.mid { background: rgba(245,197,66,0.15); color: var(--gold); border: 1px solid rgba(245,197,66,0.3); }
+.crash-hist-item.high { background: rgba(22,199,132,0.15); color: var(--green); border: 1px solid rgba(22,199,132,0.3); }
+
+/* Confetti */
+.confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
+.confetti {
+    position: absolute;
+    width: 10px; height: 10px;
+    top: -20px;
+    animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* Sidebar */
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
+.side-card {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+}
+.side-card h3 {
+    font-size: 12px; color: var(--dim);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 12px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+}
+.live-dot {
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(234,57,67,0.7); }
+    50% { opacity: 0.6; box-shadow: 0 0 0 6px rgba(234,57,67,0); }
+}
+.live-feed { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; }
+.live-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px; background: var(--bg-2);
+    border-radius: 6px; font-size: 12px;
+    animation: slideIn 0.4s;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+.live-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #a855f7);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 11px; flex-shrink: 0;
+}
+.live-info { flex: 1; min-width: 0; }
+.live-name { font-weight: 600; color: var(--text); }
+.live-game { color: var(--dim); font-size: 11px; }
+.live-win { font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; }
+
+.promo {
+    background: linear-gradient(135deg, #1a2234, #243049);
+    border: 1px solid var(--gold);
+    border-radius: 12px; padding: 20px;
+    position: relative; overflow: hidden;
+}
+.promo::before {
+    content: ''; position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(245,197,66,0.15), transparent 40%);
+}
+.promo-tag {
+    display: inline-block;
+    background: var(--gold); color: #1a1a1a;
+    padding: 3px 10px; border-radius: 4px;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: 1px; margin-bottom: 10px;
+    position: relative;
+}
+.promo h4 {
+    font-size: 18px; margin-bottom: 6px;
+    position: relative;
+    background: linear-gradient(90deg, #f5c542, #fff3b0);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+}
+.promo p { font-size: 12px; color: var(--dim); position: relative; line-height: 1.5; }
+
+.modal-bg {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center; justify-content: center;
+}
+.modal-bg.active { display: flex; }
+.modal-box {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    border-radius: 16px; padding: 28px;
+    width: 90%; max-width: 420px;
+    animation: modalIn 0.3s;
+}
+@keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
+.modal-box h2 {
+    font-size: 20px; margin-bottom: 6px;
+    background: linear-gradient(90deg, #f5c542, #fff3b0);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+}
+.modal-box .sub { color: var(--dim); font-size: 13px; margin-bottom: 20px; }
+.pay-methods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+.pay-method {
+    background: var(--bg-2); border: 1px solid var(--line);
+    padding: 14px; border-radius: 8px; cursor: pointer;
+    font-weight: 600; font-size: 13px; color: var(--text);
+    transition: 0.15s; display: flex; align-items: center; gap: 10px;
+}
+.pay-method:hover { border-color: var(--gold); }
+.pay-method.active { border-color: var(--gold); background: rgba(245,197,66,0.08); }
+.pay-icon {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 12px; color: white;
+}
+.amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.amt-btn {
+    background: var(--bg-2); border: 1px solid var(--line);
+    color: var(--text); padding: 12px; border-radius: 6px;
+    cursor: pointer; font-weight: 700; font-size: 14px;
+    transition: 0.15s;
+}
+.amt-btn:hover { border-color: var(--gold); color: var(--gold); }
+.modal-actions { display: flex; gap: 10px; }
+.modal-actions button { flex: 1; }
+.btn-ghost {
+    background: transparent; border: 1px solid var(--line);
+    color: var(--dim); padding: 12px; border-radius: 8px;
+    cursor: pointer; font-weight: 600;
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--text); }
+
+.toast {
+    position: fixed; bottom: 30px; right: 30px;
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px;
+    z-index: 200; transform: translateX(120%);
+    transition: transform 0.3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-width: 320px;
+}
+.toast.show { transform: none; }
+.toast.win { border-color: var(--green); }
+.toast.lose { border-color: var(--red); }
+.toast-icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; flex-shrink: 0;
+}
+.toast.win .toast-icon { background: var(--green); color: white; }
+.toast.lose .toast-icon { background: var(--red); color: white; }
+.toast-text { font-size: 13px; font-weight: 600; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-0); }
+::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-top">
-    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
-      <span>Калькуляторы для строительства и ремонта</span>
-      <span>Бесплатно</span>
+<div class="top-bar">
+    <div class="logo">
+        <div class="logo-mark">G</div>
+        <div class="logo-text">GOLD ROOM</div>
     </div>
-  </div>
-  <div class="header-main">
-    <div class="max-w-7xl mx-auto px-4 flex items-center gap-4">
-      <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
-        <div style="width: 32px; height: 32px; background: #ff6600; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-          </svg>
+    <div class="user-block">
+        <div class="balance">
+            <span style="color:var(--dim);font-size:12px;">Баланс</span>
+            <span class="balance-amount" id="balance">100 000.00</span>
+            <span style="color:var(--dim);font-size:12px;">₽</span>
         </div>
-        <span class="text-lg font-bold">СтройРасчёт</span>
-      </div>
-      <nav class="flex items-center gap-1 flex-1 justify-end">
-        <button class="nav-link hidden sm:block" data-nav="home" onclick="showPage('home')">Главная</button>
-        <button class="nav-link hidden sm:block" data-nav="history" onclick="showPage('history')">История</button>
-        <button class="cart-btn" onclick="showPage('cart')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          <span class="hidden sm:inline">Корзина</span>
-          <span class="cart-count hidden" id="cartCount">0</span>
-        </button>
-      </nav>
+        <button class="btn-deposit" onclick="openModal()">+ Пополнить</button>
+        <div class="avatar">U</div>
     </div>
-  </div>
-</header>
-
-<main id="page-home" class="page active">
-  <div class="max-w-7xl mx-auto px-4 py-6">
-    <div class="breadcrumbs">
-      <a onclick="showPage('home')">Главная</a>
-      <span>/</span>
-      <span>Калькуляторы</span>
-    </div>
-
-    <h1 class="text-2xl font-bold mb-2">Калькуляторы для строительства</h1>
-    <p class="text-sm text-gray-600 mb-6">Расчёт материалов, площадей, объёмов, смет и геометрии</p>
-
-    <div class="section-heading">Материалы</div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-8">
-      <div class="product-card" onclick="showPage('brick')">
-        <div class="product-card-img"><svg viewBox="0 0 120 120" fill="none"><rect x="20" y="30" width="80" height="60" fill="#e5e5e5" stroke="#999" stroke-width="2"/><line x1="20" y1="50" x2="100" y2="50" stroke="#999" stroke-width="2"/><line x1="20" y1="70" x2="100" y2="70" stroke="#999" stroke-width="2"/><line x1="60" y1="30" x2="60" y2="90" stroke="#999" stroke-width="2"/></svg></div>
-        <div class="product-card-body"><div class="product-card-num">Артикул: 01</div><h3>Кирпич</h3><p>Количество кирпичей для стены заданной толщины</p><button class="product-card-btn">Рассчитать</button></div>
-      </div>
-      <div class="product-card" onclick="showPage('concrete')">
-        <div class="product-card-img"><svg viewBox="0 0 120 120" fill="none"><path d="M 30 90 L 60 30 L 90 90 Z" fill="#e5e5e5" stroke="#999" stroke-width="2"/><circle cx="60" cy="70" r="10" fill="#d1d5db"/></svg></div>
-        <div class="product-card-body"><div class="product-card-num">Артикул: 02</div><h3>Бетон</h3><p>Объём бетона для фундамента, стяжки или колонны</p><button class="product-card-btn">Рассчитать</button></div>
-      </div>
-      <div class="product-card" onclick="showPage('wallpaper')">
-        <div class="product-card-img"><svg viewBox="0 0 120 120" fill="none"><rect x="35" y="25" width="50" height="70" fill="#e5e5e5" stroke="#999" stroke-width="2" rx="2"/><line x1="50" y1="25" x2="50" y2="95" stroke="#999" stroke-width="1"/><line x1="65" y1="25" x2="65" y2="95" stroke="#999" stroke-width="1"/></svg></div>
-        <div class="product-card-body"><div class="product-card-num">Артикул: 03</div><h3>Обои</h3><p>Количество рулонов для оклейки комнаты</p><button class="product-card-btn">Рассчитать</button></div>
-      </div>
-      <div class="product-card" onclick="showPage('paint')">
-        <div class="product-card-img"><svg viewBox="0 0 120 120" fill="none"><rect x="40" y="35" width="40" height="55" fill="#e5e5e5" stroke="#999" stroke-width="2" rx="2"/><rect x="50" y="25" width="20" height="12" fill="#d1d5db" rx="1"/></svg></div>
-        <div class="product-card-body"><div class="product-card-num">Артикул: 04</div><h3>Краска</h3><p>Расход краски по площади и количеству слоёв</p><button class="product-card-btn">Рассчитать</button></div>
-      </div>
-      <div class="product-card" onclick="showPage('tile')">
-        <div class="product-card-img"><svg viewBox="0 0 120 120" fill="none"><rect x="25" y="35" width="30" height="30" fill="#e5e5e5" stroke="#999" stroke-width="2"/><rect x="65" y="35" width="30" height="30" fill="#e5e5e5" stroke="#999" stroke-width="2"/><rect x="25" y="75" width="30" height="30" fill="#e5e5e5" stroke="#999" stroke-width="2"/><rect x="65" y="75" width="30" height="30" fill="#e5e5e5" stroke="#999" stroke-width="2"/></svg></div>
-        <div class="product-card-body"><div class="product-card-num">Артикул: 05</div><h3>Плитка</h3><p>Количество плитки с учётом запаса на подрезку</p><button class="product-card-btn">Рассчитать</button></div>
-      </div>
-      <div class="product-card" onclick="showPage('laminate')">
-        <div class="product-card-img"><svg viewBox="0 0 120 120" fill="none"><rect x="20" y="50" width="80" height="20" fill="#e5e5e5" stroke="#999" stroke-width="2"/><line x1="20" y1="60" x2="100" y2="60" stroke="#999" stroke-width="1"/></svg></div>
-        <div class="product-card-body"><div class="product-card-num">Артикул: 06</div><h3>Ламинат</h3><p>Количество пачек ламината для укладки пола</p><button class="product-card-btn">Рассчитать</button></div>
-      </div>
-      <div class="product-card" onclick="showPage('plan')" style="border-color: #ff6600;">
-        <div class="product-card-img" style="background: #fff5f0;"><svg viewBox="0 0 120 120" fill="none"><rect x="25" y="30" width="70" height="60" fill="none" stroke="#ff6600" stroke-width="2.5"/><line x1="60" y1="30" x2="60" y2="90" stroke="#ff6600" stroke-width="1.5"/><line x1="25" y1="60" x2="95" y2="60" stroke="#ff6600" stroke-width="1.5"/></svg></div>
-        <div class="product-card-body"><div class="product-card-num">Артикул: 11</div><h3>План помещения</h3><p>Нарисуйте планировку и рассчитайте стоимость стен</p><button class="product-card-btn">Нарисовать</button></div>
-      </div>
-    </div>
-
-    <div class="section-heading">Инженерные расчёты</div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-      <div class="product-card" onclick="showPage('areas')">
-        <div class="product-card-img"><svg viewBox="0 0 120 120" fill="none"><rect x="25" y="35" width="70" height="50" fill="none" stroke="#999" stroke-width="2"/><line x1="25" y1="35" x2="95" y2="85" stroke="#999" stroke-width="1" stroke-dasharray="4,4"/></svg></div>
-        <div class="product-card-body"><div class="product-card-num">Артикул: 07</div><h3>Площади и объёмы</h3><p>Стены, полы, кровля, помещения, котлованы</p><button class="product-card-btn">Рассчитать</button></div>
-      </div>
-      <div class="product-card" onclick="showPage('estimate')">
-        <div class="product-card-img"><svg viewBox="0 0 120 120" fill="none"><rect x="30" y="35" width="60" height="50" fill="#e5e5e5" stroke="#999" stroke-width="2" rx="2"/><line x1="40" y1="50" x2="80" y2="50" stroke="#999" stroke-width="2"/><line x1="40" y1="60" x2="80" y2="60" stroke="#999" stroke-width="2"/><line x1="40" y1="70" x2="80" y2="70" stroke="#999" stroke-width="2"/></svg></div>
-        <div class="product-card-body"><div class="product-card-num">Артикул: 08</div><h3>Смета</h3><p>Бюджет проекта: материалы, работа, расходы</p><button class="product-card-btn">Рассчитать</button></div>
-      </div>
-      <div class="product-card" onclick="showPage('convert')">
-        <div class="product-card-img"><svg viewBox="0 0 120 120" fill="none"><path d="M 40 60 L 55 45 L 55 55 L 80 55 L 80 65 L 55 65 L 55 75 Z" fill="#e5e5e5" stroke="#999" stroke-width="2"/></svg></div>
-        <div class="product-card-body"><div class="product-card-num">Артикул: 09</div><h3>Единицы измерения</h3><p>Перевод длины, площади, объёма и массы</p><button class="product-card-btn">Рассчитать</button></div>
-      </div>
-      <div class="product-card" onclick="showPage('geometry')">
-        <div class="product-card-img"><svg viewBox="0 0 120 120" fill="none"><polygon points="35,85 85,85 60,35" fill="none" stroke="#999" stroke-width="2"/><line x1="60" y1="35" x2="60" y2="85" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/></svg></div>
-        <div class="product-card-body"><div class="product-card-num">Артикул: 10</div><h3>Геометрия</h3><p>Углы крыши, диагонали, пропорции растворов</p><button class="product-card-btn">Рассчитать</button></div>
-      </div>
-    </div>
-  </div>
-</main>
-
-<!-- ===== РЕДАКТОР ПЛАНИРОВКИ ===== -->
-<main id="page-plan" class="page">
-  <div class="max-w-7xl mx-auto px-4 py-6">
-    <div class="breadcrumbs">
-      <a onclick="showPage('home')">Главная</a>
-      <span>/</span>
-      <a onclick="showPage('home')">Калькуляторы</a>
-      <span>/</span>
-      <span>План помещения</span>
-    </div>
-    <div class="bg-white rounded-lg p-6 border border-gray-200">
-      <div class="text-xs text-gray-500 mb-2">Артикул: 11</div>
-      <h2 class="text-2xl font-bold mb-2">План помещения</h2>
-      <p class="text-sm text-gray-600 mb-4">Нарисуйте планировку, выберите материал для каждой стены и получите расчёт стоимости</p>
-
-      <div class="hint-box">
-        <strong>Как рисовать:</strong> выберите инструмент «Рисовать стену», затем кликайте на сетке — первый клик задаёт начало стены, второй — её конец. Длина рассчитывается автоматически. Для удаления стены выберите «Удалить» и кликните по ней.
-      </div>
-
-      <div class="editor-toolbar">
-        <button class="tool-btn active" id="tool-draw" onclick="setTool('draw')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
-          Рисовать стену
-        </button>
-        <button class="tool-btn" id="tool-select" onclick="setTool('select')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
-          Выбрать
-        </button>
-        <button class="tool-btn" id="tool-delete" onclick="setTool('delete')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/></svg>
-          Удалить
-        </button>
-        <div style="flex: 1;"></div>
-        <button class="tool-btn" onclick="clearAllWalls()">Очистить всё</button>
-      </div>
-
-      <div class="editor-wrap">
-        <div>
-          <div class="editor-canvas mode-draw" id="editorCanvas">
-            <svg id="editorSvg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
-              <!-- Сетка (статичная) -->
-              <g id="gridLayer"></g>
-              <!-- Стены -->
-              <g id="wallsLayer"></g>
-              <!-- Превью -->
-              <g id="previewLayer"></g>
-            </svg>
-          </div>
-          <div class="status-bar">
-            <div class="status-indicator">
-              <span class="status-dot active" id="statusDot"></span>
-              <span id="statusText">Инструмент: Рисование стены</span>
-            </div>
-            <div>Стен: <strong id="wallsCountInfo">0</strong> · Длина: <strong id="totalLengthInfo">0 м</strong></div>
-          </div>
-        </div>
-
-        <div class="editor-panel">
-          <div class="editor-panel-title">Материал для новых стен</div>
-          <select class="form-input mb-4" id="defaultMaterial" onchange="updateDefaultMaterial()"></select>
-
-          <div class="editor-panel-title">Высота стен, м</div>
-          <input type="number" class="form-input mb-4" id="defaultHeight" value="2.7" step="0.1" min="0.1" onchange="updateDefaultHeight()">
-
-          <div class="editor-panel-title">Стены <span class="text-xs text-gray-500 font-normal" id="wallsCountLabel">(0)</span></div>
-          <div id="wallsPanelList"></div>
-
-          <div class="editor-summary" id="editorSummary" style="display: none;">
-            <div class="editor-summary-row"><span>Всего стен</span><span id="sumWalls">0</span></div>
-            <div class="editor-summary-row"><span>Общая длина</span><span id="sumLength">0 м</span></div>
-            <div class="editor-summary-row"><span>Общая площадь</span><span id="sumArea">0 м²</span></div>
-            <div class="editor-summary-total">
-              <span class="editor-summary-total-label">Итого</span>
-              <span class="editor-summary-total-value" id="sumPrice">0 руб.</span>
-            </div>
-          </div>
-
-          <button class="btn-primary mt-4" id="addToCartBtn" onclick="addPlanToCart()" style="display: none;">
-            Добавить в корзину
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</main>
-
-<main id="page-brick" class="page">
-  <div class="max-w-4xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><a onclick="showPage('home')">Калькуляторы</a><span>/</span><span>Кирпич</span></div>
-    <div class="bg-white rounded-lg p-6 border border-gray-200">
-      <div class="text-xs text-gray-500 mb-2">Артикул: 01</div>
-      <h2 class="text-2xl font-bold mb-2">Кирпич</h2>
-      <p class="text-sm text-gray-600 mb-6">Расчёт количества кирпичей для стены</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div><label class="form-label">Высота стены, м</label><input type="number" class="form-input" id="brick-h" placeholder="2.5" step="0.1"></div>
-        <div><label class="form-label">Длина стены, м</label><input type="number" class="form-input" id="brick-l" placeholder="6" step="0.1"></div>
-      </div>
-      <div class="mb-4">
-        <label class="form-label">Толщина кладки</label>
-        <select class="form-input" id="brick-t">
-          <option value="51">В 2 кирпича (51 см)</option>
-          <option value="38">В 1.5 кирпича (38 см)</option>
-          <option value="25" selected>В 1 кирпич (25 см)</option>
-          <option value="12">В 0.5 кирпича (12 см)</option>
-        </select>
-      </div>
-      <div class="mb-6"><label class="form-label">Цена за 1 кирпич, руб.</label><input type="number" class="form-input" id="brick-price" placeholder="18" step="0.01" value="18"></div>
-      <button class="btn-primary" onclick="calcBrick()">Рассчитать</button>
-      <div id="brick-result"></div>
-    </div>
-  </div>
-</main>
-
-<main id="page-concrete" class="page">
-  <div class="max-w-4xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><a onclick="showPage('home')">Калькуляторы</a><span>/</span><span>Бетон</span></div>
-    <div class="bg-white rounded-lg p-6 border border-gray-200">
-      <div class="text-xs text-gray-500 mb-2">Артикул: 02</div>
-      <h2 class="text-2xl font-bold mb-2">Бетон</h2>
-      <p class="text-sm text-gray-600 mb-6">Объём и стоимость бетона</p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-        <div><label class="form-label">Длина, м</label><input type="number" class="form-input" id="conc-l" placeholder="10" step="0.1"></div>
-        <div><label class="form-label">Ширина, м</label><input type="number" class="form-input" id="conc-w" placeholder="0.5" step="0.01"></div>
-        <div><label class="form-label">Высота, м</label><input type="number" class="form-input" id="conc-h" placeholder="0.3" step="0.01"></div>
-      </div>
-      <div class="mb-6"><label class="form-label">Цена за 1 м³, руб.</label><input type="number" class="form-input" id="conc-price" placeholder="5500" step="1" value="5500"></div>
-      <button class="btn-primary" onclick="calcConcrete()">Рассчитать</button>
-      <div id="conc-result"></div>
-    </div>
-  </div>
-</main>
-
-<main id="page-wallpaper" class="page">
-  <div class="max-w-4xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><a onclick="showPage('home')">Калькуляторы</a><span>/</span><span>Обои</span></div>
-    <div class="bg-white rounded-lg p-6 border border-gray-200">
-      <div class="text-xs text-gray-500 mb-2">Артикул: 03</div>
-      <h2 class="text-2xl font-bold mb-2">Обои</h2>
-      <p class="text-sm text-gray-600 mb-6">Количество рулонов для комнаты</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div><label class="form-label">Периметр комнаты, м</label><input type="number" class="form-input" id="wp-p" placeholder="14" step="0.1"></div>
-        <div><label class="form-label">Высота потолка, м</label><input type="number" class="form-input" id="wp-h" placeholder="2.7" step="0.1"></div>
-        <div><label class="form-label">Ширина рулона, м</label><input type="number" class="form-input" id="wp-rw" placeholder="0.53" step="0.01" value="0.53"></div>
-        <div><label class="form-label">Длина рулона, м</label><input type="number" class="form-input" id="wp-rl" placeholder="10" step="0.1" value="10"></div>
-      </div>
-      <div class="mb-6"><label class="form-label">Цена за 1 рулон, руб.</label><input type="number" class="form-input" id="wp-price" placeholder="800" step="1" value="800"></div>
-      <button class="btn-primary" onclick="calcWallpaper()">Рассчитать</button>
-      <div id="wp-result"></div>
-    </div>
-  </div>
-</main>
-
-<main id="page-paint" class="page">
-  <div class="max-w-4xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><a onclick="showPage('home')">Калькуляторы</a><span>/</span><span>Краска</span></div>
-    <div class="bg-white rounded-lg p-6 border border-gray-200">
-      <div class="text-xs text-gray-500 mb-2">Артикул: 04</div>
-      <h2 class="text-2xl font-bold mb-2">Краска</h2>
-      <p class="text-sm text-gray-600 mb-6">Расход краски по площади</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div><label class="form-label">Площадь, м²</label><input type="number" class="form-input" id="pt-a" placeholder="25" step="0.1"></div>
-        <div><label class="form-label">Количество слоёв</label><input type="number" class="form-input" id="pt-l" placeholder="2" value="2" min="1"></div>
-        <div><label class="form-label">Расход, г/м²</label><input type="number" class="form-input" id="pt-r" placeholder="150" value="150"></div>
-        <div><label class="form-label">Цена за 1 литр, руб.</label><input type="number" class="form-input" id="pt-price" placeholder="450" step="1" value="450"></div>
-      </div>
-      <button class="btn-primary" onclick="calcPaint()">Рассчитать</button>
-      <div id="pt-result"></div>
-    </div>
-  </div>
-</main>
-
-<main id="page-tile" class="page">
-  <div class="max-w-4xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><a onclick="showPage('home')">Калькуляторы</a><span>/</span><span>Плитка</span></div>
-    <div class="bg-white rounded-lg p-6 border border-gray-200">
-      <div class="text-xs text-gray-500 mb-2">Артикул: 05</div>
-      <h2 class="text-2xl font-bold mb-2">Плитка</h2>
-      <p class="text-sm text-gray-600 mb-6">Количество плитки с запасом</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div><label class="form-label">Площадь, м²</label><input type="number" class="form-input" id="tl-a" placeholder="12" step="0.1"></div>
-        <div><label class="form-label">Запас на подрезку, %</label><input type="number" class="form-input" id="tl-s" placeholder="10" value="10"></div>
-        <div><label class="form-label">Длина плитки, см</label><input type="number" class="form-input" id="tl-l" placeholder="30" value="30"></div>
-        <div><label class="form-label">Ширина плитки, см</label><input type="number" class="form-input" id="tl-w" placeholder="30" value="30"></div>
-      </div>
-      <div class="mb-6"><label class="form-label">Цена за 1 плитку, руб.</label><input type="number" class="form-input" id="tl-price" placeholder="120" step="0.01" value="120"></div>
-      <button class="btn-primary" onclick="calcTile()">Рассчитать</button>
-      <div id="tl-result"></div>
-    </div>
-  </div>
-</main>
-
-<main id="page-laminate" class="page">
-  <div class="max-w-4xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><a onclick="showPage('home')">Калькуляторы</a><span>/</span><span>Ламинат</span></div>
-    <div class="bg-white rounded-lg p-6 border border-gray-200">
-      <div class="text-xs text-gray-500 mb-2">Артикул: 06</div>
-      <h2 class="text-2xl font-bold mb-2">Ламинат</h2>
-      <p class="text-sm text-gray-600 mb-6">Количество пачек для пола</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div><label class="form-label">Площадь пола, м²</label><input type="number" class="form-input" id="lm-a" placeholder="20" step="0.1"></div>
-        <div><label class="form-label">Площадь в пачке, м²</label><input type="number" class="form-input" id="lm-p" placeholder="2.15" step="0.01" value="2.15"></div>
-        <div><label class="form-label">Запас, %</label><input type="number" class="form-input" id="lm-s" placeholder="10" value="10"></div>
-        <div><label class="form-label">Цена за 1 пачку, руб.</label><input type="number" class="form-input" id="lm-price" placeholder="1200" step="1" value="1200"></div>
-      </div>
-      <button class="btn-primary" onclick="calcLaminate()">Рассчитать</button>
-      <div id="lm-result"></div>
-    </div>
-  </div>
-</main>
-
-<main id="page-areas" class="page">
-  <div class="max-w-4xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><a onclick="showPage('home')">Калькуляторы</a><span>/</span><span>Площади и объёмы</span></div>
-    <div class="bg-white rounded-lg p-6 border border-gray-200">
-      <div class="text-xs text-gray-500 mb-2">Артикул: 07</div>
-      <h2 class="text-2xl font-bold mb-2">Площади и объёмы</h2>
-      <p class="text-sm text-gray-600 mb-6">Стены, полы, кровля, котлованы</p>
-      <div class="mb-4">
-        <label class="form-label">Тип расчёта</label>
-        <select class="form-input" id="area-type" onchange="updateAreaInputs()">
-          <option value="walls">Площадь стен комнаты</option>
-          <option value="floor">Площадь пола / потолка</option>
-          <option value="roof">Площадь двускатной кровли</option>
-          <option value="room">Объём помещения</option>
-          <option value="pit">Объём котлована</option>
-        </select>
-      </div>
-      <div id="area-inputs"></div>
-      <button class="btn-primary mt-6" onclick="calcArea()">Рассчитать</button>
-      <div id="area-result"></div>
-    </div>
-  </div>
-</main>
-
-<main id="page-estimate" class="page">
-  <div class="max-w-5xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><a onclick="showPage('home')">Калькуляторы</a><span>/</span><span>Смета</span></div>
-    <div class="bg-white rounded-lg p-6 border border-gray-200">
-      <div class="text-xs text-gray-500 mb-2">Артикул: 08</div>
-      <h2 class="text-2xl font-bold mb-2">Смета</h2>
-      <p class="text-sm text-gray-600 mb-6">Бюджет проекта</p>
-      <div class="estimate-row" style="font-size: 0.6875rem; color: #999; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.75rem;">
-        <div>Наименование</div><div>Кол-во</div><div>Ед.</div><div>Цена, руб.</div><div>Сумма</div><div></div>
-      </div>
-      <div id="estimate-rows"></div>
-      <button class="btn-secondary mt-3" onclick="addEstimateRow()">+ Добавить позицию</button>
-      <div class="section-heading" style="margin-top: 1.5rem;">Работа и расходы</div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div><label class="form-label">Стоимость работ, руб.</label><input type="number" class="form-input" id="est-work" placeholder="50000" value="0"></div>
-        <div><label class="form-label">Дополнительные расходы, руб.</label><input type="number" class="form-input" id="est-extra" placeholder="10000" value="0"></div>
-      </div>
-      <button class="btn-primary mt-6" onclick="calcEstimate()">Подсчитать итог</button>
-      <div id="est-result"></div>
-    </div>
-  </div>
-</main>
-
-<main id="page-convert" class="page">
-  <div class="max-w-4xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><a onclick="showPage('home')">Калькуляторы</a><span>/</span><span>Единицы измерения</span></div>
-    <div class="bg-white rounded-lg p-6 border border-gray-200">
-      <div class="text-xs text-gray-500 mb-2">Артикул: 09</div>
-      <h2 class="text-2xl font-bold mb-2">Перевод единиц</h2>
-      <p class="text-sm text-gray-600 mb-6">Длина, площадь, объём, масса</p>
-      <div class="mb-4">
-        <label class="form-label">Тип величины</label>
-        <select class="form-input" id="conv-type" onchange="updateConvUnits()">
-          <option value="length">Длина</option>
-          <option value="area">Площадь</option>
-          <option value="volume">Объём</option>
-          <option value="mass">Масса</option>
-        </select>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div><label class="form-label">Из</label><select class="form-input" id="conv-from"></select></div>
-        <div><label class="form-label">В</label><select class="form-input" id="conv-to"></select></div>
-      </div>
-      <div class="mb-6"><label class="form-label">Значение</label><input type="number" class="form-input" id="conv-val" placeholder="100" value="1" step="any"></div>
-      <button class="btn-primary" onclick="calcConvert()">Перевести</button>
-      <div id="conv-result"></div>
-    </div>
-  </div>
-</main>
-
-<main id="page-geometry" class="page">
-  <div class="max-w-4xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><a onclick="showPage('home')">Калькуляторы</a><span>/</span><span>Геометрия</span></div>
-    <div class="bg-white rounded-lg p-6 border border-gray-200">
-      <div class="text-xs text-gray-500 mb-2">Артикул: 10</div>
-      <h2 class="text-2xl font-bold mb-2">Геометрия</h2>
-      <p class="text-sm text-gray-600 mb-6">Углы крыши, диагонали, пропорции растворов</p>
-      <div class="mb-4">
-        <label class="form-label">Тип расчёта</label>
-        <select class="form-input" id="geo-type" onchange="updateGeoInputs()">
-          <option value="roof">Угол наклона крыши</option>
-          <option value="diag">Диагональ фундамента</option>
-          <option value="mix">Пропорции раствора</option>
-        </select>
-      </div>
-      <div id="geo-inputs"></div>
-      <button class="btn-primary mt-6" onclick="calcGeo()">Рассчитать</button>
-      <div id="geo-result"></div>
-    </div>
-  </div>
-</main>
-
-<main id="page-cart" class="page">
-  <div class="max-w-7xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><span>Корзина</span></div>
-    <h2 class="text-2xl font-bold mb-6">Корзина</h2>
-    <div id="cartContent"></div>
-  </div>
-</main>
-
-<main id="page-history" class="page">
-  <div class="max-w-5xl mx-auto px-4 py-6">
-    <div class="breadcrumbs"><a onclick="showPage('home')">Главная</a><span>/</span><span>История расчётов</span></div>
-    <div class="flex items-center justify-between mb-6">
-      <div>
-        <h2 class="text-2xl font-bold">История расчётов</h2>
-        <p class="text-sm text-gray-600 mt-1">Все вычисления сохраняются локально</p>
-      </div>
-      <button class="btn-danger" id="clearHistoryBtn">Очистить</button>
-    </div>
-    <div id="history-list" class="space-y-2"></div>
-  </div>
-</main>
-
-<div class="modal-overlay" id="confirmModal">
-  <div class="modal-box">
-    <div class="modal-title" id="modalTitle">Очистить историю?</div>
-    <div class="modal-text" id="modalText">Все сохранённые расчёты будут удалены. Это действие нельзя отменить.</div>
-    <div class="modal-actions">
-      <button class="btn-secondary" onclick="closeModal()">Отмена</button>
-      <button class="btn-danger" id="modalConfirmBtn" onclick="confirmClear()">Удалить</button>
-    </div>
-  </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="layout">
+    <div class="main-col">
+        <div class="game-tabs">
+            <button class="tab active" onclick="switchGame('mines', this)"><span class="tab-icon">💣</span> Mines</button>
+            <button class="tab" onclick="switchGame('dice', this)"><span class="tab-icon">🎲</span> Dice</button>
+            <button class="tab" onclick="switchGame('roulette', this)"><span class="tab-icon">🎰</span> Roulette</button>
+            <button class="tab" onclick="switchGame('cards', this)"><span class="tab-icon">🎴</span> Scratch</button>
+            <button class="tab" onclick="switchGame('crash', this)"><span class="tab-icon">🚀</span> Crash</button>
+        </div>
+
+        <!-- MINES -->
+        <div class="game-view active" id="view-mines">
+            <div class="game-panel">
+                <div class="game-sidebar">
+                    <div class="field-label">Сумма ставки</div>
+                    <input type="number" class="field" id="mines-bet" value="100" min="10">
+                    <div class="bet-presets">
+                        <button class="preset" onclick="setBet('mines-bet', 0.5)">½</button>
+                        <button class="preset" onclick="setBet('mines-bet', 2)">×2</button>
+                        <button class="preset" onclick="setBetMax('mines-bet')">Max</button>
+                        <button class="preset" onclick="setBet('mines-bet', 0)">Min</button>
+                    </div>
+                    <div class="field-label">Количество мин</div>
+                    <input type="number" class="field" id="mines-count" value="5" min="1" max="24">
+                    <div style="margin-top:16px;">
+                        <div class="info-row"><span class="k">Множитель</span><span class="v gold" id="mines-multi">×1.00</span></div>
+                        <div class="info-row"><span class="k">Открыто</span><span class="v" id="mines-opened">0 / 25</span></div>
+                        <div class="info-row"><span class="k">Возможный выигрыш</span><span class="v green" id="mines-profit">0.00 ₽</span></div>
+                    </div>
+                    <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;">
+                        <button class="btn-primary" id="mines-start" onclick="startMines()">Начать игру</button>
+                        <button class="btn-primary btn-green" id="mines-cashout" onclick="cashoutMines()" disabled>Забрать выигрыш</button>
+                    </div>
+                </div>
+                <div class="game-stage">
+                    <div class="mines-board" id="mines-board"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DICE -->
+        <div class="game-view" id="view-dice">
+            <div class="game-panel">
+                <div class="game-sidebar">
+                    <div class="field-label">Сумма ставки</div>
+                    <input type="number" class="field" id="dice-bet" value="100" min="10">
+                    <div class="bet-presets">
+                        <button class="preset" onclick="setBet('dice-bet', 0.5)">½</button>
+                        <button class="preset" onclick="setBet('dice-bet', 2)">×2</button>
+                        <button class="preset" onclick="setBetMax('dice-bet')">Max</button>
+                        <button class="preset" onclick="setBet('dice-bet', 0)">Min</button>
+                    </div>
+                    <div class="field-label">Выберите число (1-5)</div>
+                    <div class="dice-choices" style="margin-bottom:0;">
+                        <div class="dice-choice selected" onclick="selectDiceNumber(1, this)">1</div>
+                        <div class="dice-choice" onclick="selectDiceNumber(2, this)">2</div>
+                        <div class="dice-choice" onclick="selectDiceNumber(3, this)">3</div>
+                        <div class="dice-choice" onclick="selectDiceNumber(4, this)">4</div>
+                        <div class="dice-choice" onclick="selectDiceNumber(5, this)">5</div>
+                    </div>
+                    <div style="margin-top:16px;">
+                        <div class="info-row"><span class="k">Шанс победы</span><span class="v" id="dice-chance">20.00%</span></div>
+                        <div class="info-row"><span class="k">Множитель</span><span class="v gold" id="dice-multi">×4.95</span></div>
+                        <div class="info-row"><span class="k">Возможный выигрыш</span><span class="v green" id="dice-profit">495.00 ₽</span></div>
+                    </div>
+                    <button class="btn-primary" style="margin-top:20px;" onclick="rollDice()">Бросить кубик</button>
+                </div>
+                <div class="game-stage">
+                    <div class="dice-stage">
+                        <div class="dice-result-box">
+                            <div class="dice-number" id="dice-result">—</div>
+                        </div>
+                        <div class="dice-info-box">
+                            <div style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Правила</div>
+                            <div style="font-size:13px;color:var(--text);line-height:1.6;">
+                                Выберите число от 1 до 5. Если выпадет ваше число — выигрыш ×4.95. Шанс угадать: 20%.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROULETTE -->
+        <div class="game-view" id="view-roulette">
+            <div class="game-panel" style="grid-template-columns: 340px 1fr;">
+                <div class="game-sidebar">
+                    <div class="field-label">Сумма фишки</div>
+                    <input type="number" class="field" id="roul-chip" value="100" min="10">
+                    <div class="bet-presets">
+                        <button class="preset" onclick="setChip(10)">10</button>
+                        <button class="preset" onclick="setChip(50)">50</button>
+                        <button class="preset" onclick="setChip(100)">100</button>
+                        <button class="preset" onclick="setChip(500)">500</button>
+                        <button class="preset" onclick="setChip(1000)">1K</button>
+                        <button class="preset" onclick="setChip(5000)">5K</button>
+                        <button class="preset" onclick="setChip(10000)">10K</button>
+                        <button class="preset" onclick="setChipMax()">Max</button>
+                    </div>
+                    
+                    <div style="margin-top:16px;">
+                        <div class="info-row"><span class="k">Последний результат</span><span class="v gold" id="roul-last">—</span></div>
+                        <div class="info-row"><span class="k">Общая ставка</span><span class="v gold" id="roul-total-bet">0 ₽</span></div>
+                        <div class="info-row"><span class="k">Возможный выигрыш</span><span class="v green" id="roul-potential-win">0 ₽</span></div>
+                    </div>
+                    
+                    <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;">
+                        <button class="btn-primary" id="roul-spin-btn" onclick="spinRoulette()">🎰 Крутить</button>
+                        <button class="btn-primary btn-red" onclick="clearAllBets()">✕ Очистить ставки</button>
+                    </div>
+                    
+                    <div class="bets-panel" id="bets-panel">
+                        <h4>Ваши ставки</h4>
+                        <div id="bets-list" style="color:var(--dim);font-size:12px;text-align:center;padding:10px;">Нет ставок. Кликайте по столу.</div>
+                    </div>
+                    
+                    <div style="margin-top:16px;padding:12px;background:var(--bg-0);border-radius:8px;border:1px solid var(--line);font-size:11px;color:var(--dim);line-height:1.6;">
+                        <b style="color:var(--gold);">Выплаты:</b><br>
+                        • Число (×36) • Красное/Чёрное (×2)<br>
+                        • Чёт/Нечет (×2) • 1-18/19-36 (×2)<br>
+                        • Дюжина/Колонка (×3)
+                    </div>
+                </div>
+                <div class="game-stage" style="min-height:auto;padding:20px;">
+                    <div class="roulette-stage">
+                        <div class="roulette-wheel-wrap">
+                            <div class="roulette-wheel-container">
+                                <div class="wheel-pointer"></div>
+                                <div class="roulette-wheel" id="roul-wheel"></div>
+                                <!-- ШАРИК -->
+                                <div class="wheel-ball-orbit" id="roul-ball-orbit">
+                                    <div class="wheel-ball" id="roul-ball"></div>
+                                </div>
+                                <div class="wheel-center">GR</div>
+                            </div>
+                        </div>
+                        
+                        <div class="roulette-result" id="roul-result-box" style="display:none;">
+                            <span style="color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:1px;">Выпало:</span>
+                            <span class="result-number" id="roul-result-num">0</span>
+                            <span id="roul-result-text" style="font-weight:700;"></span>
+                        </div>
+                        
+                        <div class="bet-table">
+                            <div class="bet-grid" id="bet-grid"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCRATCH -->
+        <div class="game-view" id="view-cards">
+            <div class="game-panel">
+                <div class="game-sidebar">
+                    <div class="field-label">Сумма ставки</div>
+                    <input type="number" class="field" id="cards-bet" value="100" min="10">
+                    <div class="bet-presets">
+                        <button class="preset" onclick="setBet('cards-bet', 0.5)">½</button>
+                        <button class="preset" onclick="setBet('cards-bet', 2)">×2</button>
+                        <button class="preset" onclick="setBetMax('cards-bet')">Max</button>
+                        <button class="preset" onclick="setBet('cards-bet', 0)">Min</button>
+                    </div>
+                    <div style="margin-top:16px;">
+                        <div class="info-row"><span class="k">Совпадений найдено</span><span class="v gold" id="cards-match">0 / 4</span></div>
+                        <div class="info-row"><span class="k">Карточек открыто</span><span class="v" id="cards-opened">0 / 16</span></div>
+                        <div class="info-row"><span class="k">Возможный выигрыш</span><span class="v green" id="cards-profit">0.00 ₽</span></div>
+                    </div>
+                    <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;">
+                        <button class="btn-primary" id="cards-start" onclick="startCards()">Купить скретч-карту</button>
+                        <button class="btn-primary btn-green" id="cards-cashout" onclick="cashoutCards()" disabled>Забрать выигрыш</button>
+                    </div>
+                    <div style="margin-top:20px;padding:14px;background:var(--bg-0);border-radius:8px;border:1px solid var(--line);">
+                        <div style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Правила</div>
+                        <div style="font-size:12px;color:var(--text);line-height:1.6;">
+                            Открывай карточки <b style="color:var(--gold);">сколько хочешь</b>. Найди <b style="color:var(--gold);">4 одинаковых</b> символа — и забирай выигрыш.
+                        </div>
+                    </div>
+                </div>
+                <div class="game-stage">
+                    <div class="cards-stage">
+                        <div class="match-bar" id="match-bar">
+                            <span class="match-bar-label">Совпадения:</span>
+                            <div class="match-dot" id="mdot-0">1</div>
+                            <div class="match-dot" id="mdot-1">2</div>
+                            <div class="match-dot" id="mdot-2">3</div>
+                            <div class="match-dot" id="mdot-3">4</div>
+                        </div>
+                        <div class="cards-grid" id="cards-grid"></div>
+                        <div class="legend" id="cards-legend"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRASH -->
+        <div class="game-view" id="view-crash">
+            <div class="game-panel">
+                <div class="game-sidebar">
+                    <div class="field-label">Сумма ставки</div>
+                    <input type="number" class="field" id="crash-bet" value="100" min="10">
+                    <div class="bet-presets">
+                        <button class="preset" onclick="setBet('crash-bet', 0.5)">½</button>
+                        <button class="preset" onclick="setBet('crash-bet', 2)">×2</button>
+                        <button class="preset" onclick="setBetMax('crash-bet')">Max</button>
+                        <button class="preset" onclick="setBet('crash-bet', 0)">Min</button>
+                    </div>
+                    <div class="field-label">Авто-вывод на ×</div>
+                    <input type="number" class="field" id="crash-auto" value="2.00" min="1.01" step="0.01">
+                    <div style="margin-top:16px;">
+                        <div class="info-row"><span class="k">Статус</span><span class="v gold" id="crash-status-text">Ожидание ставки</span></div>
+                        <div class="info-row"><span class="k">Ваша ставка</span><span class="v" id="crash-bet-display">—</span></div>
+                        <div class="info-row"><span class="k">Возможный выигрыш</span><span class="v green" id="crash-profit">0.00 ₽</span></div>
+                    </div>
+                    <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;">
+                        <button class="btn-primary" id="crash-bet-btn" onclick="placeCrashBet()">🚀 Сделать ставку</button>
+                        <button class="btn-primary btn-green" id="crash-cashout-btn" onclick="cashoutCrash()" disabled>💰 Забрать выигрыш</button>
+                    </div>
+                    <div style="margin-top:20px;padding:14px;background:var(--bg-0);border-radius:8px;border:1px solid var(--line);">
+                        <div style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Правила</div>
+                        <div style="font-size:12px;color:var(--text);line-height:1.6;">
+                            Нажми <b style="color:var(--gold);">«Сделать ставку»</b> — ракета стартует. Множитель растёт — успей нажать <b style="color:var(--gold);">«Забрать»</b> до взрыва.
+                        </div>
+                    </div>
+                </div>
+                <div class="game-stage">
+                    <div class="crash-stage">
+                        <div class="crash-display">
+                            <div class="crash-status idle" id="crash-status-badge">Ожидание ставки</div>
+                            <canvas class="crash-canvas" id="crash-canvas"></canvas>
+                            <div class="crash-multi idle" id="crash-multi">Нажми «Сделать ставку»<br>чтобы запустить ракету 🚀</div>
+                        </div>
+                        <div class="field-label" style="margin-top:8px;">История раундов</div>
+                        <div class="crash-history" id="crash-history"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="promo">
+            <div class="promo-tag">БОНУС</div>
+            <h4>+100 000 ₽ на старт</h4>
+            <p>Демо-баланс для игры. Пополняйте в один клик, играйте без ограничений.</p>
+        </div>
+
+        <div class="side-card">
+            <h3><span class="live-dot"></span> Live выигрыши</h3>
+            <div class="live-feed" id="live-feed"></div>
+        </div>
+
+        <div class="side-card">
+            <h3>Статистика</h3>
+            <div class="info-row"><span class="k">Всего игр</span><span class="v" id="stat-games">0</span></div>
+            <div class="info-row"><span class="k">Побед</span><span class="v green" id="stat-wins">0</span></div>
+            <div class="info-row"><span class="k">Поражений</span><span class="v" style="color:var(--red);" id="stat-losses">0</span></div>
+            <div class="info-row"><span class="k">Общий профит</span><span class="v gold" id="stat-profit">0 ₽</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-bg" id="modal">
+    <div class="modal-box">
+        <h2>Пополнение баланса</h2>
+        <p class="sub">Выберите способ и сумму для пополнения демо-счёта</p>
+        <div class="field-label">Способ оплаты</div>
+        <div class="pay-methods">
+            <div class="pay-method active" onclick="selectPay(this)"><div class="pay-icon" style="background:#27ae60;">₽</div><div>Банковская карта</div></div>
+            <div class="pay-method" onclick="selectPay(this)"><div class="pay-icon" style="background:#f7931a;">₿</div><div>Криптовалюта</div></div>
+            <div class="pay-method" onclick="selectPay(this)"><div class="pay-icon" style="background:#0073e6;">P</div><div>СБП</div></div>
+            <div class="pay-method" onclick="selectPay(this)"><div class="pay-icon" style="background:#8e44ad;">Q</div><div>QIWI</div></div>
+        </div>
+        <div class="field-label">Сумма</div>
+        <div class="amount-grid">
+            <button class="amt-btn" onclick="doDeposit(1000)">+1 000 ₽</button>
+            <button class="amt-btn" onclick="doDeposit(5000)">+5 000 ₽</button>
+            <button class="amt-btn" onclick="doDeposit(10000)">+10 000 ₽</button>
+            <button class="amt-btn" onclick="doDeposit(50000)">+50 000 ₽</button>
+            <button class="amt-btn" onclick="doDeposit(100000)">+100 000 ₽</button>
+            <button class="amt-btn" onclick="doDeposit(500000)">+500 000 ₽</button>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-ghost" onclick="closeModal()">Отмена</button>
+            <button class="btn-primary" onclick="doDeposit(10000)">Пополнить</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast">
+    <div class="toast-icon" id="toast-icon">✓</div>
+    <div class="toast-text" id="toast-text">Уведомление</div>
+</div>
+
+<div class="confetti-container" id="confetti-container"></div>
 
 <script>
-  // ===== МАТЕРИАЛЫ =====
-  const defaultWallMaterials = {
-    brick:    { name: 'Кирпич керамический', pricePerM3: 5500, pricePerM2: 2200, thickness: 0.38, unit: 'м³' },
-    gasbeton: { name: 'Газобетон',           pricePerM3: 4200, pricePerM2: 1260, thickness: 0.30, unit: 'м³' },
-    penoblock:{ name: 'Пеноблок',            pricePerM3: 3800, pricePerM2: 1140, thickness: 0.30, unit: 'м³' },
-    brus:     { name: 'Брус',                pricePerM3: 14000, pricePerM2: 2800, thickness: 0.15, unit: 'м³' },
-    frame:    { name: 'Каркасная стена',     pricePerM3: 0,    pricePerM2: 3200, thickness: 0.15, unit: 'м²' },
-    sip:      { name: 'СИП-панели',          pricePerM3: 0,    pricePerM2: 2800, thickness: 0.174, unit: 'м²' },
-    monolit:  { name: 'Монолит',             pricePerM3: 6500, pricePerM2: 1950, thickness: 0.20, unit: 'м³' }
-  };
-
-  let customMaterials = {};
-  function loadCustomMaterials() {
-    try { customMaterials = JSON.parse(localStorage.getItem('stroy_custom_materials') || '{}'); } catch (e) { customMaterials = {}; }
-  }
-  function saveCustomMaterials() {
-    try { localStorage.setItem('stroy_custom_materials', JSON.stringify(customMaterials)); } catch (e) {}
-  }
-  function getAllMaterials() {
-    return { ...defaultWallMaterials, ...customMaterials };
-  }
-
-  // ===== НАВИГАЦИЯ =====
-  function showPage(id) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    const target = document.getElementById('page-' + id);
-    if (target) target.classList.add('active');
-    document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.nav === id));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (id === 'history') renderHistory();
-    if (id === 'cart') renderCart();
-    if (id === 'areas') updateAreaInputs();
-    if (id === 'convert') updateConvUnits();
-    if (id === 'geometry') updateGeoInputs();
-    if (id === 'plan') initEditor();
-    if (id === 'estimate' && document.getElementById('estimate-rows').children.length === 0) {
-      addEstimateRow(); addEstimateRow(); addEstimateRow();
+// ============ STATE ============
+let balance = 100000;
+try {
+    const stored = localStorage.getItem('gr_balance');
+    if (stored !== null && !isNaN(parseFloat(stored))) {
+        balance = parseFloat(stored);
+        if (balance <= 0) balance = 100000;
     }
-  }
+} catch(e) {}
 
-  // ===== ФОРМАТИРОВАНИЕ =====
-  function formatNumber(n, digits = 2) {
-    if (!isFinite(n)) return '0';
-    if (Math.abs(n) >= 1000) return n.toLocaleString('ru-RU', { maximumFractionDigits: digits });
-    if (Math.abs(n) < 0.01 && n !== 0) return n.toExponential(2);
-    return n.toFixed(digits).replace(/\.?0+$/, '');
-  }
-  function formatMoney(n) { return Math.round(n).toLocaleString('ru-RU') + ' руб.'; }
+let stats = { games: 0, wins: 0, losses: 0, profit: 0 };
+try {
+    const s = localStorage.getItem('gr_stats');
+    if (s) stats = JSON.parse(s);
+} catch(e) {}
 
-  // ===== ТОСТ =====
-  let toastTimer = null;
-  function showToast(text) {
-    const toast = document.getElementById('toast');
-    toast.textContent = text;
-    toast.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
-  }
+const balanceEl = document.getElementById('balance');
 
-  // ===== МОДАЛКА =====
-  let modalAction = null;
-  function openModal(title, text, action) {
-    document.getElementById('modalTitle').textContent = title;
-    document.getElementById('modalText').textContent = text;
-    modalAction = action;
-    document.getElementById('modalConfirmBtn').textContent = 'Удалить';
-    document.getElementById('confirmModal').classList.add('show');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal() {
-    document.getElementById('confirmModal').classList.remove('show');
-    document.body.style.overflow = '';
-    modalAction = null;
-  }
-  function confirmClear() {
-    if (modalAction) modalAction();
-    closeModal();
-  }
-  document.getElementById('confirmModal').addEventListener('click', (e) => {
-    if (e.target.id === 'confirmModal') closeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
-  });
+function fmt(n) { return n.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function updateBalance(delta) {
+    balance += delta;
+    if (balance < 0) balance = 0;
+    balanceEl.textContent = fmt(balance);
+    try { localStorage.setItem('gr_balance', balance); } catch(e) {}
+}
+function updateStats(win, amount) {
+    stats.games++;
+    if (win) { stats.wins++; stats.profit += amount; }
+    else { stats.losses++; stats.profit -= amount; }
+    try { localStorage.setItem('gr_stats', JSON.stringify(stats)); } catch(e) {}
+    document.getElementById('stat-games').textContent = stats.games;
+    document.getElementById('stat-wins').textContent = stats.wins;
+    document.getElementById('stat-losses').textContent = stats.losses;
+    document.getElementById('stat-profit').textContent = (stats.profit >= 0 ? '+' : '') + fmt(stats.profit) + ' ₽';
+    document.getElementById('stat-profit').style.color = stats.profit >= 0 ? 'var(--green)' : 'var(--red)';
+}
+balanceEl.textContent = fmt(balance);
+document.getElementById('stat-games').textContent = stats.games;
+document.getElementById('stat-wins').textContent = stats.wins;
+document.getElementById('stat-losses').textContent = stats.losses;
+document.getElementById('stat-profit').textContent = (stats.profit >= 0 ? '+' : '') + fmt(stats.profit) + ' ₽';
+document.getElementById('stat-profit').style.color = stats.profit >= 0 ? 'var(--green)' : 'var(--red)';
 
-  // ===== ИСТОРИЯ =====
-  function saveToHistory(type, title, summary) {
+// ============ AUDIO ============
+let audioCtx;
+function beep(freq, dur, type = 'sine', vol = 0.1) {
     try {
-      const history = JSON.parse(localStorage.getItem('stroy_history') || '[]');
-      history.unshift({ type, title, summary, date: new Date().toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) });
-      if (history.length > 50) history.pop();
-      localStorage.setItem('stroy_history', JSON.stringify(history));
-    } catch (e) {}
-  }
-  function renderHistory() {
-    const list = document.getElementById('history-list');
-    if (!list) return;
-    let history = [];
-    try { history = JSON.parse(localStorage.getItem('stroy_history') || '[]'); } catch (e) {}
-    if (history.length === 0) {
-      list.innerHTML = `<div class="bg-white border border-gray-200 rounded-lg p-12 text-center"><div class="text-sm text-gray-500 mb-1">История пуста</div><div class="text-xs text-gray-400">Выполните первый расчёт — он появится здесь</div></div>`;
-      return;
-    }
-    list.innerHTML = history.map(h => `
-      <div class="history-item">
-        <span class="history-type">${h.title}</span>
-        <span class="history-text">${h.summary}</span>
-        <span class="history-date">${h.date}</span>
-      </div>`).join('');
-  }
-
-  // ===== КОРЗИНА =====
-  let cart = [];
-  function loadCart() {
-    try { cart = JSON.parse(localStorage.getItem('stroy_cart') || '[]'); } catch (e) { cart = []; }
-  }
-  function saveCart() {
-    try { localStorage.setItem('stroy_cart', JSON.stringify(cart)); updateCartCount(); } catch (e) {}
-  }
-  function updateCartCount() {
-    const countEl = document.getElementById('cartCount');
-    const total = cart.reduce((sum, item) => sum + item.qty, 0);
-    if (total > 0) { countEl.textContent = total; countEl.classList.remove('hidden'); }
-    else { countEl.classList.add('hidden'); }
-  }
-  function addToCart(item) {
-    const existing = cart.find(c => c.id === item.id);
-    if (existing) existing.qty += 1;
-    else cart.push({ ...item, qty: 1 });
-    saveCart();
-    showToast('Добавлено в корзину');
-  }
-  function removeFromCart(id) {
-    cart = cart.filter(c => c.id !== id);
-    saveCart();
-    renderCart();
-  }
-  function updateCartQty(id, delta) {
-    const item = cart.find(c => c.id === id);
-    if (!item) return;
-    item.qty += delta;
-    if (item.qty <= 0) { removeFromCart(id); return; }
-    saveCart();
-    renderCart();
-  }
-  function clearCart() {
-    openModal('Очистить корзину?', 'Все товары будут удалены.', () => {
-      cart = [];
-      saveCart();
-      renderCart();
-      showToast('Корзина очищена');
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + dur);
+    } catch(e) {}
+}
+function soundWin() { beep(600, 0.1); setTimeout(() => beep(800, 0.1), 100); setTimeout(() => beep(1000, 0.2), 200); }
+function soundLose() { beep(200, 0.2, 'sawtooth', 0.08); }
+function soundClick() { beep(500, 0.05, 'square', 0.05); }
+function soundFlip() { beep(800, 0.08, 'triangle', 0.06); }
+function soundFake() { beep(150, 0.2, 'sawtooth', 0.1); }
+function soundChip() { beep(1200, 0.05, 'sine', 0.08); }
+function soundBallTick() { beep(1800, 0.02, 'sine', 0.04); }
+function soundBallDrop() { 
+    beep(300, 0.1, 'sine', 0.1);
+    setTimeout(() => beep(500, 0.1, 'sine', 0.08), 100);
+}
+function soundTransform() {
+    [300, 450, 600, 800, 1000, 1200].forEach((f, i) => {
+        setTimeout(() => beep(f, 0.15, 'sine', 0.1), i * 80);
     });
-  }
-  function renderCart() {
-    const content = document.getElementById('cartContent');
-    if (!content) return;
-    if (cart.length === 0) {
-      content.innerHTML = `<div class="bg-white border border-gray-200 rounded-lg p-12 text-center">
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5" style="margin: 0 auto 1rem;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        <div class="text-base font-semibold mb-1">Корзина пуста</div>
-        <div class="text-sm text-gray-500 mb-4">Выполните расчёт и добавьте результат в корзину</div>
-        <button class="btn-secondary" onclick="showPage('home')">Перейти к калькуляторам</button>
-      </div>`;
-      return;
+}
+function soundGrandWin() {
+    [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.2, 'sine', 0.12), i * 120));
+}
+
+// ============ TOAST ============
+let toastTimer;
+function toast(text, type = 'win') {
+    const t = document.getElementById('toast');
+    const icon = document.getElementById('toast-icon');
+    const txt = document.getElementById('toast-text');
+    t.className = 'toast ' + type;
+    icon.textContent = type === 'win' ? '✓' : '✕';
+    txt.textContent = text;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ============ CONFETTI ============
+function launchConfetti(count = 80) {
+    const container = document.getElementById('confetti-container');
+    const colors = ['#f5c542', '#ea3943', '#16c784', '#3b82f6', '#a855f7', '#fbbf24'];
+    for (let i = 0; i < count; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (2 + Math.random() * 2) + 's';
+        c.style.animationDelay = Math.random() * 0.5 + 's';
+        c.style.width = (6 + Math.random() * 8) + 'px';
+        c.style.height = (6 + Math.random() * 8) + 'px';
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        container.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
     }
-    let totalItems = 0, totalPrice = 0;
-    const itemsHtml = cart.map(item => {
-      const itemTotal = item.price * item.qty;
-      totalItems += item.qty;
-      totalPrice += itemTotal;
-      return `<div class="cart-item">
-        <div class="cart-item-img">${item.icon || ''}</div>
-        <div class="cart-item-info">
-          <div class="cart-item-num">Артикул: ${item.article}</div>
-          <div class="cart-item-title">${item.title}</div>
-          <div class="cart-item-desc">${item.desc}</div>
-          <div class="cart-item-desc" style="margin-top: 0.25rem; color: #999;">${item.qty} ${item.unit} × ${item.price.toLocaleString('ru-RU')} руб.</div>
+}
+
+// ============ NAV ============
+function switchGame(id, btn) {
+    document.querySelectorAll('.game-view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('view-' + id).classList.add('active');
+    btn.classList.add('active');
+    soundClick();
+    if (id === 'crash') {
+        setTimeout(() => {
+            resizeCrashCanvas();
+            drawCrashFrame();
+        }, 50);
+    }
+}
+
+// ============ BET HELPERS ============
+function setBet(fieldId, mult) {
+    const el = document.getElementById(fieldId);
+    const cur = parseFloat(el.value) || 0;
+    if (mult === 0) el.value = 10;
+    else el.value = Math.max(10, Math.floor(cur * mult));
+    if (fieldId === 'dice-bet') updateDiceUI();
+    if (fieldId === 'crash-bet') updateCrashUI();
+}
+function setBetMax(fieldId) {
+    document.getElementById(fieldId).value = Math.floor(balance);
+    if (fieldId === 'dice-bet') updateDiceUI();
+    if (fieldId === 'crash-bet') updateCrashUI();
+}
+
+// ============ MODAL ============
+function openModal() { document.getElementById('modal').classList.add('active'); }
+function closeModal() { document.getElementById('modal').classList.remove('active'); }
+function selectPay(el) {
+    document.querySelectorAll('.pay-method').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+}
+function doDeposit(amount) {
+    updateBalance(amount);
+    closeModal();
+    toast('Баланс пополнен на ' + fmt(amount) + ' ₽', 'win');
+}
+document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+// ============ LIVE FEED ============
+const fakeNames = ['Алексей', 'Мария', 'Дмитрий', 'Анна', 'Сергей', 'Ольга', 'Иван', 'Екатерина', 'Николай', 'Татьяна', 'Павел', 'Юлия', 'Андрей', 'Виктория', 'Максим'];
+const fakeGames = ['Mines', 'Dice', 'Roulette', 'Scratch', 'Crash'];
+const fakeColors = ['#3b82f6', '#a855f7', '#ec4899', '#f59e0b', '#10b981', '#ef4444', '#6366f1'];
+
+function addLiveItem() {
+    const feed = document.getElementById('live-feed');
+    const name = fakeNames[Math.floor(Math.random() * fakeNames.length)];
+    const game = fakeGames[Math.floor(Math.random() * fakeGames.length)];
+    const amount = (Math.floor(Math.random() * 500) + 10) * (Math.random() > 0.3 ? 1 : 10);
+    const color = fakeColors[Math.floor(Math.random() * fakeColors.length)];
+    const item = document.createElement('div');
+    item.className = 'live-item';
+    item.innerHTML = `
+        <div class="live-avatar" style="background:linear-gradient(135deg, ${color}, ${color}88);">${name[0]}</div>
+        <div class="live-info">
+            <div class="live-name">${name}</div>
+            <div class="live-game">${game}</div>
         </div>
-        <div class="cart-item-controls">
-          <div class="cart-item-price">${itemTotal.toLocaleString('ru-RU')} руб.</div>
-          <div class="qty-control">
-            <button class="qty-btn" onclick="updateCartQty('${item.id}', -1)">−</button>
-            <div class="qty-value">${item.qty}</div>
-            <button class="qty-btn" onclick="updateCartQty('${item.id}', 1)">+</button>
-          </div>
-          <button class="cart-item-remove" onclick="removeFromCart('${item.id}')">Удалить</button>
-        </div>
-      </div>`;
-    }).join('');
-    content.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div class="lg:col-span-2 space-y-3">
-        <div class="flex items-center justify-between mb-2">
-          <div class="text-sm text-gray-600">${totalItems} ${totalItems === 1 ? 'товар' : totalItems < 5 ? 'товара' : 'товаров'} в корзине</div>
-          <button class="btn-danger" onclick="clearCart()">Очистить корзину</button>
-        </div>
-        ${itemsHtml}
-      </div>
-      <div>
-        <div class="cart-summary">
-          <div class="cart-summary-title">Итого</div>
-          <div class="cart-summary-row"><span>Товары (${totalItems})</span><span>${totalPrice.toLocaleString('ru-RU')} руб.</span></div>
-          <div class="cart-summary-total">
-            <span class="cart-summary-total-label">К оплате</span>
-            <span class="cart-summary-total-value">${totalPrice.toLocaleString('ru-RU')} руб.</span>
-          </div>
-          <button class="btn-primary mt-4" onclick="checkout()">Оформить заказ</button>
-        </div>
-      </div>
-    </div>`;
-  }
-  function checkout() {
-    if (cart.length === 0) return;
-    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    openModal('Заказ оформлен', `Сумма заказа: ${total.toLocaleString('ru-RU')} руб. Это демонстрационный режим.`, () => {
-      cart = [];
-      saveCart();
-      renderCart();
-      showToast('Заказ оформлен');
-    });
-    document.getElementById('modalConfirmBtn').textContent = 'OK';
-  }
+        <div class="live-win">+${amount.toLocaleString('ru-RU')} ₽</div>
+    `;
+    feed.insertBefore(item, feed.firstChild);
+    while (feed.children.length > 15) feed.removeChild(feed.lastChild);
+}
+for (let i = 0; i < 8; i++) addLiveItem();
+setInterval(addLiveItem, 4000);
 
-  // ===== РЕДАКТОР ПЛАНИРОВКИ =====
-  const GRID_SIZE = 40;
-  const METERS_PER_CELL = 0.5;
-  const SVG_W = 800, SVG_H = 600;
+// ============ MINES ============
+let mines = { active: false, grid: [], opened: 0, bet: 0, minesCount: 0, multi: 1 };
 
-  let editorWalls = [];
-  let editorWallIdCounter = 0;
-  let currentTool = 'draw';
-  let drawStart = null;
-  let mousePos = null;
-  let selectedWallId = null;
-  let defaultMaterialKey = 'brick';
-  let defaultWallHeight = 2.7;
-  let editorInitialized = false;
-  let rafId = null;
+function minesMulti(opened, minesCount) {
+    const safe = 25 - minesCount;
+    let m = 1;
+    for (let i = 0; i < opened; i++) m *= (25 - i) / (safe - i);
+    return m * 0.97;
+}
 
-  function initEditor() {
-    if (!editorInitialized) {
-      loadCustomMaterials();
-      drawGrid();
-      setupEditorEvents();
-      editorInitialized = true;
+function startMines() {
+    const bet = parseFloat(document.getElementById('mines-bet').value);
+    const mc = parseInt(document.getElementById('mines-count').value);
+    if (isNaN(bet) || bet < 10) return toast('Минимальная ставка: 10 ₽', 'lose');
+    if (bet > balance) return toast('Недостаточно средств', 'lose');
+    if (isNaN(mc) || mc < 1 || mc > 24) return toast('Мин: 1, Макс: 24', 'lose');
+
+    updateBalance(-bet);
+    mines = { active: true, grid: Array(25).fill('safe'), opened: 0, bet: bet, minesCount: mc, multi: 1 };
+
+    let placed = 0;
+    while (placed < mc) {
+        const idx = Math.floor(Math.random() * 25);
+        if (mines.grid[idx] === 'safe') { mines.grid[idx] = 'mine'; placed++; }
     }
-    updateMaterialSelect();
-    renderWallsLayer();
-    renderPreviewLayer();
-    renderWallsPanel();
-    updateStatusBar();
-  }
 
-  function drawGrid() {
-    const gridLayer = document.getElementById('gridLayer');
-    let html = '<rect x="0" y="0" width="' + SVG_W + '" height="' + SVG_H + '" fill="#fafafa"/>';
-    for (let x = 0; x <= SVG_W; x += GRID_SIZE) {
-      const isMajor = (x / GRID_SIZE) % 5 === 0;
-      html += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + SVG_H + '" stroke="' + (isMajor ? '#cbd5e1' : '#e5e7eb') + '" stroke-width="' + (isMajor ? 1 : 0.5) + '"/>';
+    renderMines();
+    document.getElementById('mines-start').disabled = true;
+    document.getElementById('mines-cashout').disabled = true;
+    updateMinesInfo();
+    soundClick();
+}
+
+function renderMines() {
+    const board = document.getElementById('mines-board');
+    board.innerHTML = '';
+    for (let i = 0; i < 25; i++) {
+        const t = document.createElement('div');
+        t.className = 'mine-tile';
+        t.dataset.idx = i;
+        t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--dim);opacity:0.4;"><circle cx="12" cy="12" r="3"/></svg>`;
+        t.onclick = () => clickMine(i, t);
+        board.appendChild(t);
     }
-    for (let y = 0; y <= SVG_H; y += GRID_SIZE) {
-      const isMajor = (y / GRID_SIZE) % 5 === 0;
-      html += '<line x1="0" y1="' + y + '" x2="' + SVG_W + '" y2="' + y + '" stroke="' + (isMajor ? '#cbd5e1' : '#e5e7eb') + '" stroke-width="' + (isMajor ? 1 : 0.5) + '"/>';
+}
+
+function clickMine(idx, el) {
+    if (!mines.active || el.classList.contains('revealed')) return;
+    el.classList.add('revealed');
+    soundClick();
+
+    if (mines.grid[idx] === 'mine') {
+        el.classList.add('bomb');
+        el.innerHTML = `<svg viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="8"/></svg>`;
+        endMines(false);
+    } else {
+        el.classList.add('gem');
+        el.innerHTML = `<svg viewBox="0 0 24 24" fill="white"><polygon points="12,2 22,9 18,22 6,22 2,9"/></svg>`;
+        mines.opened++;
+        mines.multi = minesMulti(mines.opened, mines.minesCount);
+        document.getElementById('mines-cashout').disabled = false;
+        updateMinesInfo();
+        beep(400 + mines.opened * 50, 0.08, 'sine', 0.08);
     }
-    for (let x = GRID_SIZE * 5; x <= SVG_W; x += GRID_SIZE * 5) {
-      const m = (x / GRID_SIZE) * METERS_PER_CELL;
-      html += '<text x="' + x + '" y="14" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter">' + m + ' м</text>';
+}
+
+function updateMinesInfo() {
+    document.getElementById('mines-multi').textContent = '×' + mines.multi.toFixed(2);
+    document.getElementById('mines-opened').textContent = mines.opened + ' / 25';
+    document.getElementById('mines-profit').textContent = fmt(mines.bet * mines.multi) + ' ₽';
+}
+
+function cashoutMines() {
+    if (!mines.active || mines.opened === 0) return;
+    endMines(true);
+}
+
+function endMines(won) {
+    mines.active = false;
+    document.getElementById('mines-start').disabled = false;
+    document.getElementById('mines-cashout').disabled = true;
+
+    if (won) {
+        const win = mines.bet * mines.multi;
+        updateBalance(win);
+        updateStats(true, win - mines.bet);
+        toast('Выигрыш: +' + fmt(win) + ' ₽', 'win');
+        soundWin();
+    } else {
+        updateStats(false, mines.bet);
+        toast('Бум! -' + fmt(mines.bet) + ' ₽', 'lose');
+        soundLose();
+        document.querySelectorAll('.mine-tile').forEach((t, i) => {
+            if (mines.grid[i] === 'mine' && !t.classList.contains('revealed')) {
+                t.classList.add('revealed', 'bomb');
+                t.innerHTML = `<svg viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="8"/></svg>`;
+            }
+        });
     }
-    gridLayer.innerHTML = html;
-  }
+}
+renderMines();
 
-  function updateMaterialSelect() {
-    const sel = document.getElementById('defaultMaterial');
-    if (!sel) return;
-    const all = getAllMaterials();
-    let html = '<optgroup label="Стандартные">';
-    Object.keys(defaultWallMaterials).forEach(k => {
-      html += '<option value="' + k + '"' + (k === defaultMaterialKey ? ' selected' : '') + '>' + defaultWallMaterials[k].name + '</option>';
-    });
-    html += '</optgroup>';
-    const customKeys = Object.keys(customMaterials);
-    if (customKeys.length > 0) {
-      html += '<optgroup label="Мои материалы">';
-      customKeys.forEach(k => {
-        html += '<option value="' + k + '"' + (k === defaultMaterialKey ? ' selected' : '') + '>' + customMaterials[k].name + '</option>';
-      });
-      html += '</optgroup>';
+// ============ DICE ============
+let diceSelected = 1;
+function selectDiceNumber(n, el) {
+    document.querySelectorAll('.dice-choice').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    diceSelected = n;
+    updateDiceUI();
+    soundClick();
+}
+function updateDiceUI() {
+    const chance = 20;
+    const multi = 4.95;
+    const bet = parseFloat(document.getElementById('dice-bet').value) || 0;
+    document.getElementById('dice-chance').textContent = chance.toFixed(2) + '%';
+    document.getElementById('dice-multi').textContent = '×' + multi.toFixed(2);
+    document.getElementById('dice-profit').textContent = fmt(bet * multi) + ' ₽';
+}
+document.getElementById('dice-bet').addEventListener('input', updateDiceUI);
+updateDiceUI();
+
+function rollDice() {
+    const bet = parseFloat(document.getElementById('dice-bet').value);
+    if (isNaN(bet) || bet < 10) return toast('Минимальная ставка: 10 ₽', 'lose');
+    if (bet > balance) return toast('Недостаточно средств', 'lose');
+
+    updateBalance(-bet);
+    const roll = Math.floor(Math.random() * 5) + 1;
+    const resEl = document.getElementById('dice-result');
+    resEl.classList.add('rolling');
+    setTimeout(() => resEl.classList.remove('rolling'), 600);
+    resEl.textContent = roll;
+
+    if (roll === diceSelected) {
+        const win = bet * 4.95;
+        updateBalance(win);
+        updateStats(true, win - bet);
+        resEl.className = 'dice-number win';
+        toast('Выпало ' + roll + '. Выигрыш: +' + fmt(win) + ' ₽', 'win');
+        soundWin();
+    } else {
+        updateStats(false, bet);
+        resEl.className = 'dice-number lose';
+        toast('Выпало ' + roll + '. Проигрыш: -' + fmt(bet) + ' ₽', 'lose');
+        soundLose();
     }
-    sel.innerHTML = html;
-  }
+}
 
-  function updateDefaultMaterial() {
-    defaultMaterialKey = document.getElementById('defaultMaterial').value;
-  }
+// ============ ROULETTE ============
+const ROULETTE_WHEEL_ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+const RED_NUMBERS = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
 
-  function updateDefaultHeight() {
-    defaultWallHeight = parseFloat(document.getElementById('defaultHeight').value) || 2.7;
-  }
+function getColor(n) {
+    if (n === 0) return 'green';
+    return RED_NUMBERS.includes(n) ? 'red' : 'black';
+}
 
-  function setTool(tool) {
-    currentTool = tool;
-    document.querySelectorAll('.tool-btn').forEach(b => {
-      if (b.id && b.id.startsWith('tool-')) {
-        b.classList.toggle('active', b.id === 'tool-' + tool);
-      }
+let roul = {
+    bets: {},
+    spinning: false,
+    currentRotation: 0,
+    ballRotation: 0,
+    history: []
+};
+
+function buildRouletteWheel() {
+    const wheel = document.getElementById('roul-wheel');
+    const n = ROULETTE_WHEEL_ORDER.length;
+    const sliceAngle = 360 / n;
+    
+    let svg = `<svg viewBox="-170 -170 340 340" style="width:100%;height:100%;transform:rotate(-90deg);">`;
+    
+    svg += `<circle cx="0" cy="0" r="165" fill="#1a1a1a" stroke="#f5c542" stroke-width="2"/>`;
+    
+    ROULETTE_WHEEL_ORDER.forEach((num, i) => {
+        const startAngle = i * sliceAngle;
+        const endAngle = (i + 1) * sliceAngle;
+        const startRad = (startAngle * Math.PI) / 180;
+        const endRad = (endAngle * Math.PI) / 180;
+        
+        const x1 = Math.cos(startRad) * 160;
+        const y1 = Math.sin(startRad) * 160;
+        const x2 = Math.cos(endRad) * 160;
+        const y2 = Math.sin(endRad) * 160;
+        
+        const color = getColor(num);
+        let fill = '#1f2937';
+        if (color === 'red') fill = '#b91c1c';
+        else if (color === 'green') fill = '#047857';
+        
+        const largeArc = sliceAngle > 180 ? 1 : 0;
+        
+        svg += `<path d="M 0 0 L ${x1} ${y1} A 160 160 0 ${largeArc} 1 ${x2} ${y2} Z" 
+                 fill="${fill}" stroke="#f5c542" stroke-width="0.5"/>`;
+        
+        const midAngle = ((startAngle + endAngle) / 2) * Math.PI / 180;
+        const textR = 130;
+        const tx = Math.cos(midAngle) * textR;
+        const ty = Math.sin(midAngle) * textR;
+        const textRotation = (startAngle + endAngle) / 2 + 90;
+        
+        svg += `<text x="${tx}" y="${ty}" 
+                 fill="white" 
+                 font-size="14" 
+                 font-weight="900" 
+                 text-anchor="middle" 
+                 dominant-baseline="middle"
+                 transform="rotate(${textRotation}, ${tx}, ${ty})">${num}</text>`;
     });
-    const canvas = document.getElementById('editorCanvas');
-    canvas.classList.remove('mode-draw', 'mode-select', 'mode-delete');
-    canvas.classList.add('mode-' + tool);
-    drawStart = null;
-    selectedWallId = null;
-    renderWallsLayer();
-    renderPreviewLayer();
-    renderWallsPanel();
-    updateStatusBar();
-  }
+    
+    svg += `<circle cx="0" cy="0" r="55" fill="#0a0a0a" stroke="#f5c542" stroke-width="2"/>`;
+    svg += `<circle cx="0" cy="0" r="45" fill="url(#centerGrad)"/>`;
+    svg += `<defs><radialGradient id="centerGrad">
+        <stop offset="0%" stop-color="#3a3a3a"/>
+        <stop offset="100%" stop-color="#0a0a0a"/>
+    </radialGradient></defs>`;
+    
+    svg += `</svg>`;
+    wheel.innerHTML = svg;
+}
 
-  function updateStatusBar() {
-    const statusText = document.getElementById('statusText');
-    const statusDot = document.getElementById('statusDot');
-    const toolNames = { draw: 'Рисование стены', select: 'Выбор стены', delete: 'Удаление стены' };
-    if (statusText) {
-      let text = 'Инструмент: ' + toolNames[currentTool];
-      if (currentTool === 'draw' && drawStart) {
-        text += ' · Кликните для завершения стены';
-      }
-      statusText.textContent = text;
+function buildBetTable() {
+    const grid = document.getElementById('bet-grid');
+    grid.innerHTML = '';
+    
+    const zeroCell = createBetCell({
+        type: 'number',
+        numbers: [0],
+        label: '0',
+        payout: 36,
+        colorClass: 'green-cell',
+        style: 'grid-row: span 3;'
+    });
+    grid.appendChild(zeroCell);
+    
+    for (let col = 0; col < 12; col++) {
+        const baseNum = col * 3 + 1;
+        
+        const topNum = baseNum + 2;
+        grid.appendChild(createBetCell({
+            type: 'number',
+            numbers: [topNum],
+            label: String(topNum),
+            payout: 36,
+            colorClass: getColor(topNum) === 'red' ? 'red-cell' : 'black-cell',
+            style: 'grid-row: 1;'
+        }));
+        
+        const midNum = baseNum + 1;
+        grid.appendChild(createBetCell({
+            type: 'number',
+            numbers: [midNum],
+            label: String(midNum),
+            payout: 36,
+            colorClass: getColor(midNum) === 'red' ? 'red-cell' : 'black-cell',
+            style: 'grid-row: 2;'
+        }));
+        
+        grid.appendChild(createBetCell({
+            type: 'number',
+            numbers: [baseNum],
+            label: String(baseNum),
+            payout: 36,
+            colorClass: getColor(baseNum) === 'red' ? 'red-cell' : 'black-cell',
+            style: 'grid-row: 3;'
+        }));
     }
-    if (statusDot) {
-      statusDot.classList.toggle('active', currentTool === 'draw');
-    }
-  }
-
-  function snapToGrid(v) {
-    return Math.round(v / GRID_SIZE) * GRID_SIZE;
-  }
-
-  function getSvgPoint(evt) {
-    const svg = document.getElementById('editorSvg');
-    const rect = svg.getBoundingClientRect();
-    const scaleX = SVG_W / rect.width;
-    const scaleY = SVG_H / rect.height;
-    const x = (evt.clientX - rect.left) * scaleX;
-    const y = (evt.clientY - rect.top) * scaleY;
-    return {
-      x: snapToGrid(Math.max(0, Math.min(SVG_W, x))),
-      y: snapToGrid(Math.max(0, Math.min(SVG_H, y)))
-    };
-  }
-
-  function setupEditorEvents() {
-    const svg = document.getElementById('editorSvg');
-    if (svg.dataset.bound) return;
-    svg.dataset.bound = 'true';
-
-    // Mouse move для превью
-    svg.addEventListener('mousemove', (e) => {
-      mousePos = getSvgPoint(e);
-      schedulePreviewRender();
-    });
-
-    svg.addEventListener('mouseleave', () => {
-      mousePos = null;
-      schedulePreviewRender();
-    });
-
-    // Touch events для мобильных
-    svg.addEventListener('touchmove', (e) => {
-      e.preventDefault();
-      if (e.touches.length > 0) {
-        const touch = e.touches[0];
-        mousePos = getSvgPoint(touch);
-        schedulePreviewRender();
-      }
-    }, { passive: false });
-
-    svg.addEventListener('touchend', (e) => {
-      e.preventDefault();
-      if (mousePos) {
-        handleCanvasClick(mousePos);
-      }
-    });
-
-    // Click
-    svg.addEventListener('click', (e) => {
-      const pt = getSvgPoint(e);
-      handleCanvasClick(pt);
-    });
-  }
-
-  function handleCanvasClick(pt) {
-    if (currentTool === 'draw') {
-      if (!drawStart) {
-        drawStart = { x: pt.x, y: pt.y };
-        showToast('Начало стены задано. Кликните для завершения.');
-        renderPreviewLayer();
-        updateStatusBar();
-      } else {
-        if (pt.x === drawStart.x && pt.y === drawStart.y) {
-          drawStart = null;
-          renderPreviewLayer();
-          updateStatusBar();
-          return;
+    
+    for (let row = 0; row < 3; row++) {
+        const nums = [];
+        for (let col = 0; col < 12; col++) {
+            nums.push(col * 3 + 1 + (2 - row));
         }
-        editorWallIdCounter++;
-        editorWalls.push({
-          id: editorWallIdCounter,
-          x1: drawStart.x, y1: drawStart.y,
-          x2: pt.x, y2: pt.y,
-          material: defaultMaterialKey,
-          height: defaultWallHeight
-        });
-        drawStart = null;
-        renderWallsLayer();
-        renderPreviewLayer();
-        renderWallsPanel();
-        showToast('Стена добавлена: ' + formatNumber(wallLengthM(editorWalls[editorWalls.length - 1]), 2) + ' м');
-      }
-    } else if (currentTool === 'delete') {
-      const wall = findWallAt(pt.x, pt.y);
-      if (wall) {
-        editorWalls = editorWalls.filter(w => w.id !== wall.id);
-        renderWallsLayer();
-        renderWallsPanel();
-        showToast('Стена удалена');
-      } else {
-        showToast('Кликните по стене для удаления');
-      }
-    } else if (currentTool === 'select') {
-      const wall = findWallAt(pt.x, pt.y);
-      selectedWallId = wall ? wall.id : null;
-      renderWallsLayer();
-      renderWallsPanel();
+        grid.appendChild(createBetCell({
+            type: 'column',
+            numbers: nums,
+            label: '2:1',
+            payout: 3,
+            colorClass: 'outside-cell',
+            style: `grid-row: ${row + 1};`
+        }));
     }
-  }
-
-  function schedulePreviewRender() {
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(() => {
-      renderPreviewLayer();
-      rafId = null;
+    
+    grid.appendChild(createBetCell({
+        type: 'empty',
+        label: '',
+        style: 'grid-row: 4; grid-column: 1;'
+    }));
+    
+    for (let d = 0; d < 3; d++) {
+        const nums = [];
+        for (let i = d * 12 + 1; i <= (d + 1) * 12; i++) nums.push(i);
+        grid.appendChild(createBetCell({
+            type: 'dozen',
+            numbers: nums,
+            label: ['1-12', '13-24', '25-36'][d],
+            payout: 3,
+            colorClass: 'outside-cell',
+            style: `grid-row: 4; grid-column: ${d * 4 + 2} / span 4;`
+        }));
+    }
+    
+    grid.appendChild(createBetCell({
+        type: 'empty',
+        label: '',
+        style: 'grid-row: 5; grid-column: 1;'
+    }));
+    
+    const outsideBets = [
+        { type: 'half', numbers: Array.from({length: 18}, (_, i) => i + 1), label: '1-18', payout: 2, col: '2 / span 2' },
+        { type: 'parity', numbers: Array.from({length: 36}, (_, i) => i + 1).filter(n => n % 2 === 0), label: 'ЧЁТ', payout: 2, col: '4 / span 2' },
+        { type: 'color', numbers: RED_NUMBERS.slice(), label: '◆', payout: 2, colorClass: 'red-cell', col: '6 / span 2' },
+        { type: 'color', numbers: Array.from({length: 36}, (_, i) => i + 1).filter(n => !RED_NUMBERS.includes(n) && n !== 0), label: '◆', payout: 2, colorClass: 'black-cell', col: '8 / span 2' },
+        { type: 'parity', numbers: Array.from({length: 36}, (_, i) => i + 1).filter(n => n % 2 === 1), label: 'НЕЧЕТ', payout: 2, col: '10 / span 2' },
+        { type: 'half', numbers: Array.from({length: 18}, (_, i) => i + 19), label: '19-36', payout: 2, col: '12 / span 2' }
+    ];
+    
+    outsideBets.forEach(b => {
+        grid.appendChild(createBetCell({
+            type: b.type,
+            numbers: b.numbers,
+            label: b.label,
+            payout: b.payout,
+            colorClass: b.colorClass || 'outside-cell',
+            style: `grid-row: 5; grid-column: ${b.col};`
+        }));
     });
-  }
+}
 
-  function findWallAt(x, y) {
-    const threshold = 12;
-    for (let i = editorWalls.length - 1; i >= 0; i--) {
-      const w = editorWalls[i];
-      const dist = distanceToSegment(x, y, w.x1, w.y1, w.x2, w.y2);
-      if (dist < threshold) return w;
+function createBetCell(config) {
+    const cell = document.createElement('div');
+    cell.className = 'bet-cell ' + (config.colorClass || '');
+    if (config.style) {
+        cell.style.cssText = config.style;
     }
-    return null;
-  }
-
-  function distanceToSegment(px, py, x1, y1, x2, y2) {
-    const dx = x2 - x1, dy = y2 - y1;
-    const lenSq = dx * dx + dy * dy;
-    if (lenSq === 0) return Math.hypot(px - x1, py - y1);
-    let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
-    t = Math.max(0, Math.min(1, t));
-    const cx = x1 + t * dx, cy = y1 + t * dy;
-    return Math.hypot(px - cx, py - cy);
-  }
-
-  function wallLengthM(wall) {
-    const dxPx = wall.x2 - wall.x1;
-    const dyPx = wall.y2 - wall.y1;
-    const lenPx = Math.hypot(dxPx, dyPx);
-    return (lenPx / GRID_SIZE) * METERS_PER_CELL;
-  }
-
-  function calcWallCost(wall) {
-    const all = getAllMaterials();
-    const mat = all[wall.material];
-    if (!mat) return { price: 0, matName: '—', area: 0 };
-    const lenM = wallLengthM(wall);
-    const area = lenM * wall.height;
-    let price = 0;
-    if (mat.pricePerM3 > 0) {
-      price = area * mat.thickness * mat.pricePerM3;
-    } else if (mat.pricePerM2 > 0) {
-      price = area * mat.pricePerM2;
-    } else if (mat.pricePerPcs > 0 && mat.pcsPerM2 > 0) {
-      price = Math.ceil(area * mat.pcsPerM2) * mat.pricePerPcs;
+    cell.dataset.type = config.type;
+    cell.dataset.numbers = (config.numbers || []).join(',');
+    cell.dataset.payout = config.payout || 0;
+    
+    if (config.type !== 'empty') {
+        cell.innerHTML = `<span>${config.label}</span><span class="payout">×${config.payout}</span>`;
+        cell.onclick = () => placeBet(cell, config);
     }
-    return { price, matName: mat.name, area };
-  }
+    
+    return cell;
+}
 
-  function renderWallsLayer() {
-    const layer = document.getElementById('wallsLayer');
-    if (!layer) return;
-    let html = '';
-    editorWalls.forEach(w => {
-      const isSelected = w.id === selectedWallId;
-      const color = isSelected ? '#ff6600' : '#1a1a1a';
-      const width = isSelected ? 8 : 6;
-      html += '<line x1="' + w.x1 + '" y1="' + w.y1 + '" x2="' + w.x2 + '" y2="' + w.y2 + '" stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round"/>';
-      html += '<circle cx="' + w.x1 + '" cy="' + w.y1 + '" r="5" fill="' + color + '"/>';
-      html += '<circle cx="' + w.x2 + '" cy="' + w.y2 + '" r="5" fill="' + color + '"/>';
-      const midX = (w.x1 + w.x2) / 2;
-      const midY = (w.y1 + w.y2) / 2;
-      const lenM = wallLengthM(w);
-      const angle = Math.atan2(w.y2 - w.y1, w.x2 - w.x1) * 180 / Math.PI;
-      let rot = angle;
-      if (rot > 90) rot -= 180;
-      if (rot < -90) rot += 180;
-      html += '<text x="' + midX + '" y="' + (midY - 10) + '" text-anchor="middle" fill="' + color + '" font-size="12" font-weight="600" font-family="Inter" transform="rotate(' + rot + ' ' + midX + ' ' + (midY - 10) + ')">' + formatNumber(lenM, 2) + ' м</text>';
+function placeBet(cell, config) {
+    if (roul.spinning) {
+        toast('Подождите окончания вращения', 'lose');
+        return;
+    }
+    
+    const chipAmount = parseFloat(document.getElementById('roul-chip').value) || 0;
+    if (chipAmount < 10) return toast('Минимальная фишка: 10 ₽', 'lose');
+    if (chipAmount > balance) return toast('Недостаточно средств', 'lose');
+    
+    const betKey = config.type + '_' + (config.numbers || []).slice().sort((a,b)=>a-b).join('_');
+    
+    updateBalance(-chipAmount);
+    
+    if (roul.bets[betKey]) {
+        roul.bets[betKey].amount += chipAmount;
+    } else {
+        roul.bets[betKey] = {
+            type: config.type,
+            numbers: config.numbers || [],
+            payout: config.payout,
+            amount: chipAmount,
+            cell: cell
+        };
+    }
+    
+    updateChipOnCell(cell, roul.bets[betKey].amount);
+    
+    soundChip();
+    updateRouletteUI();
+}
+
+function updateChipOnCell(cell, amount) {
+    let chip = cell.querySelector('.chip');
+    if (!chip) {
+        chip = document.createElement('div');
+        chip.className = 'chip';
+        cell.appendChild(chip);
+    }
+    if (amount >= 1000) {
+        chip.textContent = (amount / 1000).toFixed(amount % 1000 === 0 ? 0 : 1) + 'K';
+    } else {
+        chip.textContent = amount;
+    }
+}
+
+function setChip(val) {
+    document.getElementById('roul-chip').value = val;
+}
+function setChipMax() {
+    document.getElementById('roul-chip').value = Math.floor(balance);
+}
+
+function clearAllBets() {
+    if (roul.spinning) return;
+    
+    let totalReturn = 0;
+    for (const key in roul.bets) {
+        totalReturn += roul.bets[key].amount;
+        const chip = roul.bets[key].cell.querySelector('.chip');
+        if (chip) chip.remove();
+    }
+    
+    if (totalReturn > 0) {
+        updateBalance(totalReturn);
+        toast('Ставки возвращены: +' + fmt(totalReturn) + ' ₽', 'win');
+    }
+    
+    roul.bets = {};
+    updateRouletteUI();
+}
+
+function updateRouletteUI() {
+    let totalBet = 0;
+    let potentialWin = 0;
+    
+    const listEl = document.getElementById('bets-list');
+    
+    if (Object.keys(roul.bets).length === 0) {
+        listEl.innerHTML = '<div style="color:var(--dim);font-size:12px;text-align:center;padding:10px;">Нет ставок. Кликайте по столу.</div>';
+    } else {
+        listEl.innerHTML = '';
+        for (const key in roul.bets) {
+            const bet = roul.bets[key];
+            totalBet += bet.amount;
+            potentialWin += bet.amount * bet.payout;
+            
+            const item = document.createElement('div');
+            item.className = 'bet-item';
+            
+            let betName = '';
+            if (bet.type === 'number') betName = 'Число ' + bet.numbers[0];
+            else if (bet.type === 'color') betName = bet.numbers.some(n => RED_NUMBERS.includes(n)) ? '🔴 Красное' : '⚫ Чёрное';
+            else if (bet.type === 'parity') betName = bet.numbers[0] % 2 === 0 ? 'Чёт' : 'Нечет';
+            else if (bet.type === 'half') betName = bet.numbers[0] <= 18 ? '1-18' : '19-36';
+            else if (bet.type === 'dozen') betName = 'Дюжина ' + bet.numbers[0] + '-' + bet.numbers[bet.numbers.length - 1];
+            else if (bet.type === 'column') betName = 'Колонка 2:1';
+            
+            item.innerHTML = `
+                <span class="bet-name">${betName} <span style="color:var(--dim);font-size:10px;">×${bet.payout}</span></span>
+                <span class="bet-amount">${fmt(bet.amount)} ₽</span>
+            `;
+            listEl.appendChild(item);
+        }
+    }
+    
+    document.getElementById('roul-total-bet').textContent = fmt(totalBet) + ' ₽';
+    document.getElementById('roul-potential-win').textContent = fmt(potentialWin) + ' ₽';
+}
+
+function spinRoulette() {
+    if (roul.spinning) return;
+    if (Object.keys(roul.bets).length === 0) {
+        return toast('Сделайте хотя бы одну ставку', 'lose');
+    }
+    
+    roul.spinning = true;
+    document.getElementById('roul-spin-btn').disabled = true;
+    document.getElementById('roul-result-box').style.display = 'none';
+    
+    const winIdx = Math.floor(Math.random() * ROULETTE_WHEEL_ORDER.length);
+    const winNumber = ROULETTE_WHEEL_ORDER[winIdx];
+    const winColor = getColor(winNumber);
+    
+    const sliceAngle = 360 / ROULETTE_WHEEL_ORDER.length;
+    const targetAngle = winIdx * sliceAngle + sliceAngle / 2;
+    const finalRotation = -(targetAngle);
+    
+    const fullSpins = 5 + Math.floor(Math.random() * 3);
+    const totalRotation = roul.currentRotation + fullSpins * 360 + (finalRotation - (roul.currentRotation % 360));
+    
+    const wheel = document.getElementById('roul-wheel');
+    wheel.classList.add('spinning');
+    wheel.style.transform = `rotate(${totalRotation}deg)`;
+    roul.currentRotation = totalRotation;
+    
+    // === АНИМАЦИЯ ШАРИКА ===
+    const ballOrbit = document.getElementById('roul-ball-orbit');
+    // Шарик крутится в противоположную сторону быстрее, потом замедляется и падает в тот же сектор
+    const ballFullSpins = 8 + Math.floor(Math.random() * 3); // 8-10 оборотов шарика
+    // Шарик должен остановиться в том же секторе, что и колесо
+    // Но колесо повернулось на totalRotation, а шарик крутится в обратную сторону
+    // Итоговый угол шарика = -(totalRotation) + дополнительные обороты
+    const ballTotalRotation = -(ballFullSpins * 360) + (totalRotation % 360);
+    
+    ballOrbit.style.transition = 'none';
+    ballOrbit.style.transform = `rotate(0deg)`;
+    void ballOrbit.offsetWidth;
+    ballOrbit.style.transition = 'transform 6s cubic-bezier(0.17, 0.67, 0.21, 0.99)';
+    ballOrbit.style.transform = `rotate(${ballTotalRotation}deg)`;
+    roul.ballRotation = ballTotalRotation;
+    
+    // Тиканье шарика при вращении
+    let tickCount = 0;
+    const tickInterval = setInterval(() => {
+        soundBallTick();
+        tickCount++;
+        if (tickCount > 60) clearInterval(tickInterval);
+    }, 90);
+    
+    // Звук падения шарика
+    setTimeout(() => {
+        soundBallDrop();
+    }, 5200);
+    
+    setTimeout(() => {
+        clearInterval(tickInterval);
+        roul.spinning = false;
+        wheel.classList.remove('spinning');
+        
+        processRouletteResult(winNumber, winColor);
+    }, 6200);
+}
+
+function processRouletteResult(winNumber, winColor) {
+    const resultBox = document.getElementById('roul-result-box');
+    const resultNum = document.getElementById('roul-result-num');
+    const resultText = document.getElementById('roul-result-text');
+    
+    resultNum.textContent = winNumber;
+    resultNum.className = 'result-number ' + winColor;
+    
+    let colorText = '';
+    if (winColor === 'red') colorText = 'Красное';
+    else if (winColor === 'black') colorText = 'Чёрное';
+    else colorText = 'Зеро';
+    
+    const parityText = winNumber === 0 ? '' : (winNumber % 2 === 0 ? 'Чёт' : 'Нечет');
+    const halfText = winNumber === 0 ? '' : (winNumber <= 18 ? '1-18' : '19-36');
+    
+    resultText.innerHTML = `<span style="color:var(--dim);font-size:12px;">${colorText}${parityText ? ' • ' + parityText : ''}${halfText ? ' • ' + halfText : ''}</span>`;
+    resultBox.style.display = 'block';
+    
+    document.getElementById('roul-last').textContent = winNumber + ' (' + colorText + ')';
+    document.getElementById('roul-last').style.color = winColor === 'red' ? 'var(--red)' : winColor === 'black' ? 'var(--text)' : 'var(--green)';
+    
+    roul.history.unshift({ num: winNumber, color: winColor });
+    if (roul.history.length > 15) roul.history.pop();
+    
+    let totalWin = 0;
+    let totalBet = 0;
+    const winningCells = [];
+    
+    for (const key in roul.bets) {
+        const bet = roul.bets[key];
+        totalBet += bet.amount;
+        
+        const isWin = bet.numbers.includes(winNumber);
+        if (isWin) {
+            const winAmount = bet.amount * bet.payout;
+            totalWin += winAmount;
+            winningCells.push(bet.cell);
+            bet.cell.classList.add('winning');
+        }
+        
+        const chip = bet.cell.querySelector('.chip');
+        if (chip) chip.remove();
+    }
+    
+    roul.bets = {};
+    
+    if (totalWin > 0) {
+        updateBalance(totalWin);
+        const netProfit = totalWin - totalBet;
+        updateStats(true, netProfit);
+        
+        if (totalWin > totalBet) {
+            toast(`🎉 Выигрыш: +${fmt(totalWin)} ₽ (чистыми: +${fmt(netProfit)} ₽)`, 'win');
+            soundWin();
+            if (totalWin >= totalBet * 10) launchConfetti(80);
+        } else {
+            toast(`Возврат: +${fmt(totalWin)} ₽ (ставка: ${fmt(totalBet)} ₽)`, 'win');
+            soundClick();
+        }
+    } else {
+        updateStats(false, totalBet);
+        toast(`Не повезло. -${fmt(totalBet)} ₽`, 'lose');
+        soundLose();
+    }
+    
+    setTimeout(() => {
+        winningCells.forEach(c => c.classList.remove('winning'));
+    }, 2500);
+    
+    document.getElementById('roul-spin-btn').disabled = false;
+    updateRouletteUI();
+}
+
+// ============ SCRATCH CARDS ============
+const PRIZES = [
+    { id: 'coin',    name: 'Монета',  multi: 3,   color: '#f5c542', weight: 35 },
+    { id: 'diamond', name: 'Алмаз',   multi: 5,   color: '#3b82f6', weight: 28 },
+    { id: 'seven',   name: 'Семёрка', multi: 8,   color: '#ea3943', weight: 18 },
+    { id: 'star',    name: 'Звезда',  multi: 15,  color: '#a855f7', weight: 12 },
+    { id: 'crown',   name: 'Корона',  multi: 30,  color: '#f59e0b', weight: 5  },
+    { id: 'bolt',    name: 'Молния',  multi: 100, color: '#fbbf24', weight: 2  }
+];
+
+const prizeImages = {};
+function genPrizeImage(prize) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, 128, 128);
+
+    const grad = ctx.createRadialGradient(64, 64, 20, 64, 64, 64);
+    grad.addColorStop(0, prize.color + '66');
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 128, 128);
+
+    ctx.fillStyle = prize.color;
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+
+    switch (prize.id) {
+        case 'coin':
+            ctx.beginPath(); ctx.arc(64, 64, 40, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#1a1a1a';
+            ctx.font = 'bold 44px Arial';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('₽', 64, 66);
+            break;
+        case 'diamond':
+            ctx.beginPath();
+            ctx.moveTo(64, 20); ctx.lineTo(100, 55);
+            ctx.lineTo(64, 108); ctx.lineTo(28, 55);
+            ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(28, 55); ctx.lineTo(100, 55);
+            ctx.moveTo(64, 20); ctx.lineTo(64, 108);
+            ctx.stroke();
+            break;
+        case 'seven':
+            ctx.font = 'bold 96px Arial';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('7', 64, 68);
+            ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 2;
+            ctx.strokeText('7', 64, 68);
+            break;
+        case 'star':
+            const pts = [];
+            for (let i = 0; i < 10; i++) {
+                const a = (Math.PI / 5) * i - Math.PI / 2;
+                const r = i % 2 === 0 ? 48 : 20;
+                pts.push([64 + Math.cos(a) * r, 64 + Math.sin(a) * r]);
+            }
+            ctx.beginPath();
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+            ctx.closePath(); ctx.fill();
+            break;
+        case 'crown':
+            ctx.beginPath();
+            ctx.moveTo(20, 85); ctx.lineTo(30, 40);
+            ctx.lineTo(48, 65); ctx.lineTo(64, 25);
+            ctx.lineTo(80, 65); ctx.lineTo(98, 40);
+            ctx.lineTo(108, 85); ctx.closePath(); ctx.fill();
+            ctx.fillRect(20, 85, 88, 15);
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(30, 40, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(64, 25, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(98, 40, 5, 0, Math.PI * 2); ctx.fill();
+            break;
+        case 'bolt':
+            ctx.beginPath();
+            ctx.moveTo(72, 15); ctx.lineTo(35, 70);
+            ctx.lineTo(58, 70); ctx.lineTo(48, 115);
+            ctx.lineTo(95, 50); ctx.lineTo(68, 50);
+            ctx.closePath(); ctx.fill();
+            break;
+    }
+    return c.toDataURL();
+}
+PRIZES.forEach(p => prizeImages[p.id] = genPrizeImage(p));
+
+function renderLegend() {
+    const el = document.getElementById('cards-legend');
+    el.innerHTML = PRIZES.map(p => `
+        <div class="legend-item">
+            <img src="${prizeImages[p.id]}" alt="${p.name}">
+            <div>
+                <div class="n">${p.name}</div>
+                <div class="m">×${p.multi}</div>
+            </div>
+        </div>
+    `).join('');
+}
+renderLegend();
+
+function pickPrize() {
+    const total = PRIZES.reduce((s, p) => s + p.weight, 0);
+    let r = Math.random() * total;
+    for (const p of PRIZES) {
+        r -= p.weight;
+        if (r <= 0) return p;
+    }
+    return PRIZES[0];
+}
+
+function pickFakePrize(realId) {
+    const others = PRIZES.filter(p => p.id !== realId);
+    return others[Math.floor(Math.random() * others.length)];
+}
+
+let cards = {
+    active: false, items: [], opened: 0, matchCount: 0,
+    winPrize: null, bet: 0, busy: false, finished: false
+};
+
+function resetMatchBar() {
+    for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById('mdot-' + i);
+        dot.className = 'match-dot';
+        dot.textContent = i + 1;
+    }
+}
+
+function fillMatchDot(idx) {
+    const dot = document.getElementById('mdot-' + idx);
+    if (dot) {
+        dot.classList.add('filled');
+        dot.textContent = '✓';
+    }
+}
+
+function startCards() {
+    const bet = parseFloat(document.getElementById('cards-bet').value);
+    if (isNaN(bet) || bet < 10) return toast('Минимальная ставка: 10 ₽', 'lose');
+    if (bet > balance) return toast('Недостаточно средств', 'lose');
+
+    updateBalance(-bet);
+    const winPrize = pickPrize();
+    const items = [];
+
+    for (let i = 0; i < 4; i++) {
+        items.push({ prize: winPrize, isWin: true, fakePrize: pickFakePrize(winPrize.id) });
+    }
+
+    const counts = { [winPrize.id]: 4 };
+    const others = PRIZES.filter(p => p.id !== winPrize.id);
+    for (let i = 0; i < 12; i++) {
+        let p, tries = 0;
+        do {
+            p = others[Math.floor(Math.random() * others.length)];
+            tries++;
+        } while ((counts[p.id] || 0) >= 2 && tries < 50);
+        counts[p.id] = (counts[p.id] || 0) + 1;
+        items.push({ prize: p, isWin: false, fakePrize: null });
+    }
+
+    for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+    }
+
+    cards = {
+        active: true, items: items, opened: 0, matchCount: 0,
+        winPrize: winPrize, bet: bet, busy: false, finished: false
+    };
+    renderCards();
+    resetMatchBar();
+    document.getElementById('cards-start').disabled = true;
+    document.getElementById('cards-cashout').disabled = true;
+    updateCardsInfo();
+    soundClick();
+}
+
+function renderCards() {
+    const grid = document.getElementById('cards-grid');
+    grid.innerHTML = '';
+    cards.items.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'scratch-card';
+        card.dataset.idx = i;
+        card.innerHTML = `
+            <div class="scratch-inner">
+                <div class="scratch-back"></div>
+                <div class="scratch-face">
+                    <img src="${prizeImages[item.prize.id]}" alt="${item.prize.name}">
+                    <div class="prize-label">${item.prize.name}</div>
+                    <div class="prize-multi">×${item.prize.multi}</div>
+                </div>
+            </div>
+        `;
+        card.onclick = () => clickCard(i, card);
+        grid.appendChild(card);
     });
-    layer.innerHTML = html;
-    updateEditorInfo();
-  }
+}
 
-  function renderPreviewLayer() {
-    const layer = document.getElementById('previewLayer');
-    if (!layer) return;
-    let html = '';
-    if (currentTool === 'draw' && drawStart) {
-      // Точка начала
-      html += '<circle cx="' + drawStart.x + '" cy="' + drawStart.y + '" r="7" fill="#ff6600" opacity="0.9"/>';
-      html += '<circle cx="' + drawStart.x + '" cy="' + drawStart.y + '" r="12" fill="none" stroke="#ff6600" stroke-width="2" opacity="0.4"/>';
+function disableRemainingCards() {
+    document.querySelectorAll('.scratch-card').forEach(c => {
+        if (!c.classList.contains('flipped') && !c.classList.contains('fake-flip') && !c.classList.contains('transforming')) {
+            c.classList.add('disabled');
+        }
+    });
+}
 
-      if (mousePos) {
-        const dx = mousePos.x - drawStart.x;
-        const dy = mousePos.y - drawStart.y;
-        const lenPx = Math.hypot(dx, dy);
-        const lenM = (lenPx / GRID_SIZE) * METERS_PER_CELL;
+function clickCard(idx, el) {
+    if (!cards.active || cards.busy || cards.finished) return;
+    if (el.classList.contains('flipped') || el.classList.contains('fake-flip') || el.classList.contains('transforming') || el.classList.contains('disabled')) return;
 
-        // Линия превью
-        html += '<line x1="' + drawStart.x + '" y1="' + drawStart.y + '" x2="' + mousePos.x + '" y2="' + mousePos.y + '" stroke="#ff6600" stroke-width="6" stroke-linecap="round" stroke-dasharray="8,6" opacity="0.7"/>';
+    const item = cards.items[idx];
 
-        // Точка конца
-        html += '<circle cx="' + mousePos.x + '" cy="' + mousePos.y + '" r="6" fill="#ff6600" opacity="0.8"/>';
-
-        // Подпись длины
-        const midX = (drawStart.x + mousePos.x) / 2;
-        const midY = (drawStart.y + mousePos.y) / 2;
-        html += '<rect x="' + (midX - 30) + '" y="' + (midY - 28) + '" width="60" height="20" rx="4" fill="#ff6600" opacity="0.95"/>';
-        html += '<text x="' + midX + '" y="' + (midY - 14) + '" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="Inter">' + formatNumber(lenM, 2) + ' м</text>';
-      }
+    if (item.isWin) {
+        if (cards.matchCount === 3) {
+            cards.busy = true;
+            cards.opened++;
+            runFourthCardAnimation(el, item);
+        } else {
+            cards.busy = true;
+            cards.opened++;
+            cards.matchCount++;
+            el.classList.add('flipped');
+            soundFlip();
+            fillMatchDot(cards.matchCount - 1);
+            setTimeout(() => {
+                el.classList.add('matched');
+                cards.busy = false;
+                beep(500 + cards.matchCount * 150, 0.1, 'sine', 0.08);
+                updateCardsInfo();
+            }, 700);
+        }
+    } else {
+        cards.busy = true;
+        cards.opened++;
+        el.classList.add('flipped');
+        soundFlip();
+        setTimeout(() => {
+            cards.busy = false;
+            updateCardsInfo();
+        }, 700);
     }
-    layer.innerHTML = html;
-  }
+}
 
-  function updateEditorInfo() {
-    const countEl = document.getElementById('wallsCountInfo');
-    const lenEl = document.getElementById('totalLengthInfo');
-    if (countEl) countEl.textContent = editorWalls.length;
-    if (lenEl) {
-      const totalLen = editorWalls.reduce((s, w) => s + wallLengthM(w), 0);
-      lenEl.textContent = formatNumber(totalLen, 2) + ' м';
+function runFourthCardAnimation(el, item) {
+    const face = el.querySelector('.scratch-face');
+    const img = face.querySelector('img');
+    const label = face.querySelector('.prize-label');
+    const multi = face.querySelector('.prize-multi');
+
+    const fake = item.fakePrize;
+    const real = item.prize;
+
+    img.src = prizeImages[fake.id];
+    label.textContent = fake.name;
+    multi.textContent = '×' + fake.multi;
+
+    el.classList.add('fake-flip');
+    soundFake();
+
+    setTimeout(() => {
+        el.classList.add('fake-reveal');
+        toast('Кажется, не то...', 'lose');
+        soundLose();
+    }, 1200);
+
+    setTimeout(() => {
+        img.src = prizeImages[real.id];
+        label.textContent = real.name;
+        multi.textContent = '×' + real.multi;
+        el.classList.remove('fake-reveal');
+        el.classList.add('transforming');
+        soundTransform();
+        toast('Подождите...', 'win');
+    }, 2400);
+
+    setTimeout(() => {
+        el.classList.remove('transforming');
+        el.classList.add('flipped', 'grand-win');
+        soundGrandWin();
+        launchConfetti(150);
+
+        cards.matchCount = 4;
+        cards.finished = true;
+        cards.active = false;
+        cards.busy = false;
+
+        fillMatchDot(3);
+        disableRemainingCards();
+
+        setTimeout(() => {
+            el.classList.remove('grand-win');
+            el.classList.add('matched');
+            document.getElementById('cards-cashout').disabled = false;
+            updateCardsInfo();
+            toast('ДЖЕКПОТ! 4 одинаковых! Забирайте ×' + real.multi, 'win');
+        }, 1500);
+    }, 3600);
+
+    updateCardsInfo();
+}
+
+function updateCardsInfo() {
+    document.getElementById('cards-match').textContent = cards.matchCount + ' / 4';
+    document.getElementById('cards-opened').textContent = cards.opened + ' / 16';
+    const potential = cards.matchCount === 4 && cards.winPrize ? cards.bet * cards.winPrize.multi : 0;
+    document.getElementById('cards-profit').textContent = fmt(potential) + ' ₽';
+}
+
+function cashoutCards() {
+    if (cards.matchCount < 4) return;
+    const win = cards.bet * cards.winPrize.multi;
+    updateBalance(win);
+    updateStats(true, win - cards.bet);
+    document.getElementById('cards-start').disabled = false;
+    document.getElementById('cards-cashout').disabled = true;
+    launchConfetti(60);
+    toast('Получено: +' + fmt(win) + ' ₽ (×' + cards.winPrize.multi + ')', 'win');
+    soundWin();
+}
+
+// ============ CRASH ============
+const crash = {
+    state: 'idle',
+    multiplier: 1.00,
+    crashPoint: 2.00,
+    startTime: 0,
+    betPlaced: false,
+    betAmount: 0,
+    cashedOut: false,
+    cashoutMulti: 0,
+    history: [],
+    pathPoints: [],
+    animFrame: null,
+    countdownInterval: null,
+    lastTickInt: 0
+};
+
+const crashCanvas = document.getElementById('crash-canvas');
+const crashCtx = crashCanvas ? crashCanvas.getContext('2d') : null;
+const crashMultiEl = document.getElementById('crash-multi');
+const crashStatusBadge = document.getElementById('crash-status-badge');
+const crashStatusText = document.getElementById('crash-status-text');
+
+function resizeCrashCanvas() {
+    if (!crashCanvas) return;
+    const rect = crashCanvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const dpr = window.devicePixelRatio || 1;
+    crashCanvas.width = Math.floor(rect.width * dpr);
+    crashCanvas.height = Math.floor(rect.height * dpr);
+    if (crashCtx) {
+        crashCtx.setTransform(1, 0, 0, 1, 0, 0);
+        crashCtx.scale(dpr, dpr);
     }
-  }
+}
 
-  function renderWallsPanel() {
-    const list = document.getElementById('wallsPanelList');
-    const label = document.getElementById('wallsCountLabel');
-    if (!list) return;
-    if (label) label.textContent = '(' + editorWalls.length + ')';
+function generateCrashPoint() {
+    const r = Math.random();
+    if (r < 0.03) return 1.00;
+    const cp = 0.97 / (1 - r);
+    return Math.max(1.00, Math.min(cp, 100));
+}
 
-    if (editorWalls.length === 0) {
-      list.innerHTML = '<div class="text-center p-6 text-xs text-gray-500 bg-gray-50 rounded border border-dashed border-gray-300">Нарисуйте первую стену кликами на сетке</div>';
-      document.getElementById('editorSummary').style.display = 'none';
-      document.getElementById('addToCartBtn').style.display = 'none';
-      return;
+function setCrashState(state, text) {
+    crash.state = state;
+    crashStatusBadge.textContent = text;
+    crashStatusBadge.className = 'crash-status ' + state;
+    crashStatusText.textContent = text;
+    crashMultiEl.className = 'crash-multi ' + state;
+}
+
+function drawCrashFrame() {
+    if (!crashCtx || !crashCanvas) return;
+    const rect = crashCanvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    
+    const w = rect.width;
+    const h = rect.height;
+    
+    crashCtx.clearRect(0, 0, w, h);
+    
+    crashCtx.strokeStyle = 'rgba(42, 53, 80, 0.5)';
+    crashCtx.lineWidth = 1;
+    for (let i = 1; i < 5; i++) {
+        const y = (h / 5) * i;
+        crashCtx.beginPath();
+        crashCtx.setLineDash([4, 4]);
+        crashCtx.moveTo(0, y);
+        crashCtx.lineTo(w, y);
+        crashCtx.stroke();
     }
+    crashCtx.setLineDash([]);
+    
+    if (crash.pathPoints.length > 1) {
+        const pad = 30;
+        const plotW = w - pad * 2;
+        const plotH = h - pad * 2;
+        
+        const lastP = crash.pathPoints[crash.pathPoints.length - 1];
+        const maxT = Math.max(lastP.t, 3);
+        const maxM = Math.max(crash.multiplier * 1.25, 2);
+        
+        const gradient = crashCtx.createLinearGradient(0, h, 0, 0);
+        if (crash.state === 'crashed') {
+            gradient.addColorStop(0, 'rgba(234, 57, 67, 0)');
+            gradient.addColorStop(1, 'rgba(234, 57, 67, 0.25)');
+        } else {
+            gradient.addColorStop(0, 'rgba(22, 199, 132, 0)');
+            gradient.addColorStop(1, 'rgba(245, 197, 66, 0.25)');
+        }
+        
+        crashCtx.beginPath();
+        crashCtx.moveTo(pad, h - pad);
+        for (const p of crash.pathPoints) {
+            const x = pad + (p.t / maxT) * plotW;
+            const y = h - pad - ((p.m - 1) / (maxM - 1)) * plotH;
+            crashCtx.lineTo(x, y);
+        }
+        const lastX = pad + (lastP.t / maxT) * plotW;
+        const lastY = h - pad - ((lastP.m - 1) / (maxM - 1)) * plotH;
+        crashCtx.lineTo(lastX, h - pad);
+        crashCtx.closePath();
+        crashCtx.fillStyle = gradient;
+        crashCtx.fill();
+        
+        crashCtx.beginPath();
+        crashCtx.moveTo(pad, h - pad);
+        for (const p of crash.pathPoints) {
+            const x = pad + (p.t / maxT) * plotW;
+            const y = h - pad - ((p.m - 1) / (maxM - 1)) * plotH;
+            crashCtx.lineTo(x, y);
+        }
+        const lineColor = crash.state === 'crashed' ? '#ea3943' : '#f5c542';
+        crashCtx.strokeStyle = lineColor;
+        crashCtx.lineWidth = 3;
+        crashCtx.shadowColor = lineColor;
+        crashCtx.shadowBlur = 15;
+        crashCtx.stroke();
+        crashCtx.shadowBlur = 0;
+        
+        const emoji = crash.state === 'crashed' ? '💥' : '🚀';
+        crashCtx.font = '32px Arial';
+        crashCtx.textAlign = 'center';
+        crashCtx.textBaseline = 'middle';
+        crashCtx.fillText(emoji, lastX, lastY);
+    }
+}
 
-    const all = getAllMaterials();
-    list.innerHTML = editorWalls.map((w, idx) => {
-      const lenM = wallLengthM(w);
-      const area = lenM * w.height;
-      const { price, matName } = calcWallCost(w);
-      const isSelected = w.id === selectedWallId;
+function placeCrashBet() {
+    if (crash.state === 'countdown' || crash.state === 'flying') {
+        return toast('Раунд уже начался! Дождитесь окончания', 'lose');
+    }
+    
+    const bet = parseFloat(document.getElementById('crash-bet').value);
+    if (isNaN(bet) || bet < 10) return toast('Минимальная ставка: 10 ₽', 'lose');
+    if (bet > balance) return toast('Недостаточно средств', 'lose');
+    
+    updateBalance(-bet);
+    crash.betPlaced = true;
+    crash.betAmount = bet;
+    
+    document.getElementById('crash-bet-display').textContent = fmt(bet) + ' ₽';
+    document.getElementById('crash-bet-btn').disabled = true;
+    
+    toast('Ставка ' + fmt(bet) + ' ₽ принята. Ракета стартует!', 'win');
+    soundClick();
+    updateCrashUI();
+    
+    startCrashRound();
+}
 
-      let matOptions = '<optgroup label="Стандартные">';
-      Object.keys(defaultWallMaterials).forEach(k => {
-        matOptions += '<option value="' + k + '"' + (k === w.material ? ' selected' : '') + '>' + defaultWallMaterials[k].name + '</option>';
-      });
-      matOptions += '</optgroup>';
-      const customKeys = Object.keys(customMaterials);
-      if (customKeys.length > 0) {
-        matOptions += '<optgroup label="Мои материалы">';
-        customKeys.forEach(k => {
-          matOptions += '<option value="' + k + '"' + (k === w.material ? ' selected' : '') + '>' + customMaterials[k].name + '</option>';
-        });
-        matOptions += '</optgroup>';
-      }
+function startCrashRound() {
+    if (crash.animFrame) cancelAnimationFrame(crash.animFrame);
+    if (crash.countdownInterval) clearInterval(crash.countdownInterval);
+    crash.animFrame = null;
+    crash.countdownInterval = null;
+    
+    crash.crashPoint = generateCrashPoint();
+    crash.multiplier = 1.00;
+    crash.pathPoints = [];
+    crash.cashedOut = false;
+    crash.cashoutMulti = 0;
+    crash.lastTickInt = 0;
+    
+    setCrashState('countdown', 'Обратный отсчёт');
+    
+    let countdown = 3;
+    crashMultiEl.textContent = countdown;
+    beep(400, 0.15, 'sine', 0.07);
+    
+    crash.countdownInterval = setInterval(() => {
+        countdown--;
+        if (countdown > 0) {
+            crashMultiEl.textContent = countdown;
+            beep(400 + (3 - countdown) * 150, 0.15, 'sine', 0.08);
+        } else {
+            clearInterval(crash.countdownInterval);
+            crash.countdownInterval = null;
+            launchCrash();
+        }
+    }, 1000);
+}
 
-      return '<div class="wall-item ' + (isSelected ? 'selected' : '') + '" onclick="selectWall(' + w.id + ')">' +
-        '<div class="wall-item-header">' +
-          '<div class="wall-item-title">Стена ' + (idx + 1) + '</div>' +
-          '<button class="wall-item-del" onclick="event.stopPropagation(); deleteWall(' + w.id + ')">×</button>' +
-        '</div>' +
-        '<div class="wall-item-info">' +
-          'Длина: ' + formatNumber(lenM, 2) + ' м · Высота: ' + w.height + ' м · Площадь: ' + formatNumber(area, 2) + ' м²<br>' +
-          'Материал: ' + matName +
-        '</div>' +
-        '<div class="grid grid-cols-2 gap-2 mt-2">' +
-          '<select class="form-input" style="padding: 0.4rem 0.5rem; font-size: 0.75rem;" onchange="event.stopPropagation(); changeWallMaterial(' + w.id + ', this.value)">' +
-            matOptions +
-          '</select>' +
-          '<input type="number" class="form-input" style="padding: 0.4rem 0.5rem; font-size: 0.75rem;" value="' + w.height + '" step="0.1" min="0.1" placeholder="Высота, м" onclick="event.stopPropagation()" onchange="event.stopPropagation(); changeWallHeight(' + w.id + ', this.value)">' +
-        '</div>' +
-        '<div class="wall-item-price">' + formatMoney(price) + '</div>' +
-      '</div>';
+function launchCrash() {
+    setCrashState('flying', 'Полёт 🚀');
+    crash.startTime = performance.now();
+    crash.multiplier = 1.00;
+    crash.pathPoints = [{ t: 0, m: 1.00 }];
+    
+    document.getElementById('crash-cashout-btn').disabled = false;
+    
+    beep(600, 0.1); setTimeout(() => beep(800, 0.1), 100); setTimeout(() => beep(1000, 0.15), 200);
+    
+    function tick() {
+        if (crash.state !== 'flying') return;
+        
+        const elapsed = (performance.now() - crash.startTime) / 1000;
+        crash.multiplier = Math.pow(1.06, elapsed * 10);
+        
+        if (crash.multiplier >= crash.crashPoint) {
+            crash.multiplier = crash.crashPoint;
+            crash.pathPoints.push({ t: elapsed, m: crash.crashPoint });
+            crashRoundEnd();
+            return;
+        }
+        
+        if (crash.betPlaced && !crash.cashedOut) {
+            const autoMulti = parseFloat(document.getElementById('crash-auto').value);
+            if (!isNaN(autoMulti) && autoMulti >= 1.01 && crash.multiplier >= autoMulti) {
+                cashoutCrash();
+            }
+        }
+        
+        crashMultiEl.textContent = crash.multiplier.toFixed(2) + '×';
+        crash.pathPoints.push({ t: elapsed, m: crash.multiplier });
+        
+        if (crash.pathPoints.length > 300) {
+            crash.pathPoints = crash.pathPoints.filter((_, i) => i % 2 === 0 || i === crash.pathPoints.length - 1);
+        }
+        
+        updateCrashUI();
+        drawCrashFrame();
+        
+        const currentTickInt = Math.floor(crash.multiplier * 2);
+        if (currentTickInt !== crash.lastTickInt) {
+            crash.lastTickInt = currentTickInt;
+            beep(500 + Math.min(crash.multiplier * 80, 1500), 0.04, 'sine', 0.04);
+        }
+        
+        crash.animFrame = requestAnimationFrame(tick);
+    }
+    
+    crash.animFrame = requestAnimationFrame(tick);
+}
+
+function crashRoundEnd() {
+    if (crash.animFrame) {
+        cancelAnimationFrame(crash.animFrame);
+        crash.animFrame = null;
+    }
+    
+    setCrashState('crashed', 'Взорвалась 💥');
+    crashMultiEl.textContent = crash.crashPoint.toFixed(2) + '×';
+    
+    drawCrashFrame();
+    soundLose();
+    
+    if (crash.betPlaced && !crash.cashedOut) {
+        updateStats(false, crash.betAmount);
+        toast('💥 Ракета взорвалась на ' + crash.crashPoint.toFixed(2) + '×. -' + fmt(crash.betAmount) + ' ₽', 'lose');
+    }
+    
+    crash.history.unshift(crash.crashPoint);
+    if (crash.history.length > 15) crash.history.pop();
+    renderCrashHistory();
+    
+    crash.betPlaced = false;
+    crash.betAmount = 0;
+    document.getElementById('crash-bet-display').textContent = '—';
+    document.getElementById('crash-cashout-btn').disabled = true;
+    updateCrashUI();
+    
+    setTimeout(() => {
+        setCrashState('idle', 'Ожидание ставки');
+        crashMultiEl.innerHTML = 'Нажми «Сделать ставку»<br>чтобы запустить ракету 🚀';
+        document.getElementById('crash-bet-btn').disabled = false;
+        crash.pathPoints = [];
+        drawCrashFrame();
+    }, 2500);
+}
+
+function cashoutCrash() {
+    if (!crash.betPlaced || crash.cashedOut || crash.state !== 'flying') return;
+    
+    crash.cashedOut = true;
+    crash.cashoutMulti = crash.multiplier;
+    const win = crash.betAmount * crash.multiplier;
+    
+    updateBalance(win);
+    updateStats(true, win - crash.betAmount);
+    
+    document.getElementById('crash-cashout-btn').disabled = true;
+    toast('💰 Забрали на ' + crash.multiplier.toFixed(2) + '×! +' + fmt(win) + ' ₽', 'win');
+    soundWin();
+    launchConfetti(40);
+    updateCrashUI();
+}
+
+function updateCrashUI() {
+    let profit = 0;
+    if (crash.betPlaced) {
+        const multi = crash.cashedOut ? crash.cashoutMulti : crash.multiplier;
+        profit = crash.betAmount * multi;
+    }
+    document.getElementById('crash-profit').textContent = fmt(profit) + ' ₽';
+}
+
+function renderCrashHistory() {
+    const el = document.getElementById('crash-history');
+    if (!el) return;
+    el.innerHTML = crash.history.map(cp => {
+        let cls = 'low';
+        if (cp >= 2) cls = 'mid';
+        if (cp >= 5) cls = 'high';
+        return `<div class="crash-hist-item ${cls}">${cp.toFixed(2)}×</div>`;
     }).join('');
+}
 
-    let totalPrice = 0, totalArea = 0, totalLen = 0;
-    editorWalls.forEach(w => {
-      const lenM = wallLengthM(w);
-      const { price, area } = calcWallCost(w);
-      totalPrice += price;
-      totalArea += area;
-      totalLen += lenM;
-    });
-    document.getElementById('sumWalls').textContent = editorWalls.length;
-    document.getElementById('sumLength').textContent = formatNumber(totalLen, 2) + ' м';
-    document.getElementById('sumArea').textContent = formatNumber(totalArea, 2) + ' м²';
-    document.getElementById('sumPrice').textContent = formatMoney(totalPrice);
-    document.getElementById('editorSummary').style.display = '';
-    document.getElementById('addToCartBtn').style.display = '';
-  }
+document.getElementById('crash-bet').addEventListener('input', updateCrashUI);
 
-  function selectWall(id) {
-    selectedWallId = selectedWallId === id ? null : id;
-    renderWallsLayer();
-    renderWallsPanel();
-  }
-
-  function deleteWall(id) {
-    editorWalls = editorWalls.filter(w => w.id !== id);
-    if (selectedWallId === id) selectedWallId = null;
-    renderWallsLayer();
-    renderWallsPanel();
-  }
-
-  function changeWallMaterial(id, matKey) {
-    const w = editorWalls.find(w => w.id === id);
-    if (w) {
-      w.material = matKey;
-      renderWallsLayer();
-      renderWallsPanel();
+window.addEventListener('resize', () => {
+    if (document.getElementById('view-crash').classList.contains('active')) {
+        resizeCrashCanvas();
+        drawCrashFrame();
     }
-  }
+});
 
-  function changeWallHeight(id, h) {
-    const w = editorWalls.find(w => w.id === id);
-    if (w) {
-      w.height = parseFloat(h) || 2.7;
-      renderWallsLayer();
-      renderWallsPanel();
+// ============ INIT ============
+function initAll() {
+    for (let i = 0; i < 8; i++) {
+        crash.history.push(generateCrashPoint());
     }
-  }
+    renderCrashHistory();
+    
+    setTimeout(() => {
+        resizeCrashCanvas();
+        drawCrashFrame();
+        setCrashState('idle', 'Ожидание ставки');
+    }, 300);
+    
+    buildRouletteWheel();
+    buildBetTable();
+    updateRouletteUI();
+}
 
-  function clearAllWalls() {
-    if (editorWalls.length === 0) {
-      showToast('План уже пуст');
-      return;
-    }
-    openModal('Очистить план?', 'Все нарисованные стены будут удалены.', () => {
-      editorWalls = [];
-      selectedWallId = null;
-      drawStart = null;
-      renderWallsLayer();
-      renderPreviewLayer();
-      renderWallsPanel();
-      showToast('План очищен');
-    });
-  }
-
-  function addPlanToCart() {
-    if (editorWalls.length === 0) return;
-    let totalPrice = 0, totalArea = 0, totalLen = 0;
-    const details = [];
-    editorWalls.forEach((w, idx) => {
-      const lenM = wallLengthM(w);
-      const { price, matName, area } = calcWallCost(w);
-      totalPrice += price;
-      totalArea += area;
-      totalLen += lenM;
-      details.push('Стена ' + (idx + 1) + ': ' + formatNumber(lenM, 2) + ' м × ' + w.height + ' м (' + matName + ')');
-    });
-    addToCart({
-      id: 'plan-' + Date.now(),
-      article: '11',
-      title: 'План помещения (' + editorWalls.length + ' стен)',
-      desc: details.join(' · '),
-      icon: '<svg viewBox="0 0 120 120" fill="none"><rect x="25" y="30" width="70" height="60" fill="none" stroke="#ff6600" stroke-width="2.5"/><line x1="60" y1="30" x2="60" y2="90" stroke="#ff6600" stroke-width="1.5"/><line x1="25" y1="60" x2="95" y2="60" stroke="#ff6600" stroke-width="1.5"/></svg>',
-      price: totalPrice,
-      qty: 1,
-      unit: 'заказ'
-    });
-    saveToHistory('План', 'План помещения', editorWalls.length + ' стен · ' + formatNumber(totalArea, 2) + ' м² · ' + formatMoney(totalPrice));
-  }
-
-  // ===== ОСТАЛЬНЫЕ КАЛЬКУЛЯТОРЫ =====
-  function calcBrick() {
-    const h = parseFloat(document.getElementById('brick-h').value);
-    const l = parseFloat(document.getElementById('brick-l').value);
-    const t = parseInt(document.getElementById('brick-t').value);
-    const price = parseFloat(document.getElementById('brick-price').value) || 0;
-    if (!h || !l) { alert('Заполните все поля'); return; }
-    const area = h * l;
-    const perM2 = { '12': 51, '25': 102, '38': 153, '51': 204 };
-    const count = Math.ceil(area * perM2[t] * 1.05);
-    const total = count * price;
-    const priceHtml = price > 0 ? '<div class="result-price"><span class="result-price-label">Стоимость</span><span class="result-price-value">' + formatMoney(total) + '</span></div>' : '';
-    showResult('brick-result', '<div class="result-card"><div class="result-label">Количество кирпичей</div><div class="result-value">' + count + '<span class="result-unit">шт.</span></div><div class="result-detail">Площадь стены: ' + area.toFixed(2) + ' м² · Кладка: ' + t + ' см · Запас: 5%</div>' + priceHtml + '</div>', 'Кирпич', 'Кирпич', count + ' шт · ' + area.toFixed(2) + ' м²' + (price > 0 ? ' · ' + formatMoney(total) : ''));
-  }
-
-  function calcConcrete() {
-    const l = parseFloat(document.getElementById('conc-l').value);
-    const w = parseFloat(document.getElementById('conc-w').value);
-    const h = parseFloat(document.getElementById('conc-h').value);
-    const price = parseFloat(document.getElementById('conc-price').value) || 0;
-    if (!l || !w || !h) { alert('Заполните все поля'); return; }
-    const vol = l * w * h;
-    const weight = vol * 2400;
-    const total = vol * price;
-    const priceHtml = price > 0 ? '<div class="result-price"><span class="result-price-label">Стоимость</span><span class="result-price-value">' + formatMoney(total) + '</span></div>' : '';
-    showResult('conc-result', '<div class="result-card"><div class="result-label">Объём бетона</div><div class="result-value">' + formatNumber(vol) + '<span class="result-unit">м³</span></div><div class="result-detail">Масса: ' + Math.round(weight).toLocaleString('ru-RU') + ' кг · Размер: ' + l + '×' + w + '×' + h + ' м</div>' + priceHtml + '</div>', 'Бетон', 'Бетон', formatNumber(vol) + ' м³' + (price > 0 ? ' · ' + formatMoney(total) : ''));
-  }
-
-  function calcWallpaper() {
-    const p = parseFloat(document.getElementById('wp-p').value);
-    const h = parseFloat(document.getElementById('wp-h').value);
-    const rw = parseFloat(document.getElementById('wp-rw').value);
-    const rl = parseFloat(document.getElementById('wp-rl').value);
-    const price = parseFloat(document.getElementById('wp-price').value) || 0;
-    if (!p || !h || !rw || !rl) { alert('Заполните все поля'); return; }
-    const strips = Math.ceil(p / rw);
-    const stripsPerRoll = Math.floor(rl / h);
-    const rolls = Math.ceil(strips / stripsPerRoll);
-    const total = rolls * price;
-    const priceHtml = price > 0 ? '<div class="result-price"><span class="result-price-label">Стоимость</span><span class="result-price-value">' + formatMoney(total) + '</span></div>' : '';
-    showResult('wp-result', '<div class="result-card"><div class="result-label">Количество рулонов</div><div class="result-value">' + rolls + '<span class="result-unit">шт.</span></div><div class="result-detail">Полос: ' + strips + ' по ' + h + ' м · Рулон: ' + rw + '×' + rl + ' м</div>' + priceHtml + '</div>', 'Обои', 'Обои', rolls + ' рулонов · периметр ' + p + ' м' + (price > 0 ? ' · ' + formatMoney(total) : ''));
-  }
-
-  function calcPaint() {
-    const a = parseFloat(document.getElementById('pt-a').value);
-    const l = parseFloat(document.getElementById('pt-l').value);
-    const r = parseFloat(document.getElementById('pt-r').value);
-    const price = parseFloat(document.getElementById('pt-price').value) || 0;
-    if (!a || !l || !r) { alert('Заполните все поля'); return; }
-    const totalG = a * r * l;
-    const liters = totalG / 1000;
-    const total = liters * price;
-    const priceHtml = price > 0 ? '<div class="result-price"><span class="result-price-label">Стоимость</span><span class="result-price-value">' + formatMoney(total) + '</span></div>' : '';
-    showResult('pt-result', '<div class="result-card"><div class="result-label">Расход краски</div><div class="result-value">' + formatNumber(liters) + '<span class="result-unit">л</span></div><div class="result-detail">Площадь: ' + a + ' м² · Слоёв: ' + l + ' · Расход: ' + r + ' г/м²</div>' + priceHtml + '</div>', 'Краска', 'Краска', formatNumber(liters) + ' л · ' + a + ' м² · ' + l + ' слоёв' + (price > 0 ? ' · ' + formatMoney(total) : ''));
-  }
-
-  function calcTile() {
-    const a = parseFloat(document.getElementById('tl-a').value);
-    const s = parseFloat(document.getElementById('tl-s').value);
-    const l = parseFloat(document.getElementById('tl-l').value);
-    const w = parseFloat(document.getElementById('tl-w').value);
-    const price = parseFloat(document.getElementById('tl-price').value) || 0;
-    if (!a || !s || !l || !w) { alert('Заполните все поля'); return; }
-    const tileArea = (l * w) / 10000;
-    const count = Math.ceil((a * (1 + s/100)) / tileArea);
-    const total = count * price;
-    const priceHtml = price > 0 ? '<div class="result-price"><span class="result-price-label">Стоимость</span><span class="result-price-value">' + formatMoney(total) + '</span></div>' : '';
-    showResult('tl-result', '<div class="result-card"><div class="result-label">Количество плиток</div><div class="result-value">' + count + '<span class="result-unit">шт.</span></div><div class="result-detail">Площадь: ' + a + ' м² · Плитка: ' + l + '×' + w + ' см · Запас: ' + s + '%</div>' + priceHtml + '</div>', 'Плитка', 'Плитка', count + ' шт · ' + a + ' м² · запас ' + s + '%' + (price > 0 ? ' · ' + formatMoney(total) : ''));
-  }
-
-  function calcLaminate() {
-    const a = parseFloat(document.getElementById('lm-a').value);
-    const p = parseFloat(document.getElementById('lm-p').value);
-    const s = parseFloat(document.getElementById('lm-s').value);
-    const price = parseFloat(document.getElementById('lm-price').value) || 0;
-    if (!a || !p || !s) { alert('Заполните все поля'); return; }
-    const packs = Math.ceil((a * (1 + s/100)) / p);
-    const total = packs * price;
-    const priceHtml = price > 0 ? '<div class="result-price"><span class="result-price-label">Стоимость</span><span class="result-price-value">' + formatMoney(total) + '</span></div>' : '';
-    showResult('lm-result', '<div class="result-card"><div class="result-label">Количество пачек</div><div class="result-value">' + packs + '<span class="result-unit">шт.</span></div><div class="result-detail">Площадь пола: ' + a + ' м² · В пачке: ' + p + ' м² · Запас: ' + s + '%</div>' + priceHtml + '</div>', 'Ламинат', 'Ламинат', packs + ' пачек · ' + a + ' м² · запас ' + s + '%' + (price > 0 ? ' · ' + formatMoney(total) : ''));
-  }
-
-  function updateAreaInputs() {
-    const type = document.getElementById('area-type').value;
-    const box = document.getElementById('area-inputs');
-    const configs = {
-      walls: [
-        { id: 'ar-l', label: 'Длина комнаты, м', ph: '5' },
-        { id: 'ar-w', label: 'Ширина комнаты, м', ph: '4' },
-        { id: 'ar-h', label: 'Высота потолка, м', ph: '2.7' },
-        { id: 'ar-wnd', label: 'Площадь окон и дверей, м²', ph: '4', val: '4' }
-      ],
-      floor: [{ id: 'ar-l', label: 'Длина, м', ph: '5' }, { id: 'ar-w', label: 'Ширина, м', ph: '4' }],
-      roof: [
-        { id: 'ar-l', label: 'Длина дома, м', ph: '10' },
-        { id: 'ar-w', label: 'Ширина дома, м', ph: '8' },
-        { id: 'ar-h', label: 'Высота конька, м', ph: '3' },
-        { id: 'ar-ov', label: 'Свесы, м', ph: '0.5', val: '0.5' }
-      ],
-      room: [
-        { id: 'ar-l', label: 'Длина, м', ph: '5' },
-        { id: 'ar-w', label: 'Ширина, м', ph: '4' },
-        { id: 'ar-h', label: 'Высота, м', ph: '2.7' }
-      ],
-      pit: [
-        { id: 'ar-l', label: 'Длина по верху, м', ph: '10' },
-        { id: 'ar-w', label: 'Ширина по верху, м', ph: '8' },
-        { id: 'ar-lb', label: 'Длина по дну, м', ph: '8' },
-        { id: 'ar-wb', label: 'Ширина по дну, м', ph: '6' },
-        { id: 'ar-h', label: 'Глубина, м', ph: '2' }
-      ]
-    };
-    box.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
-      configs[type].map(c => '<div><label class="form-label">' + c.label + '</label><input type="number" class="form-input" id="' + c.id + '" placeholder="' + c.ph + '" step="0.01"' + (c.val ? ' value="' + c.val + '"' : '') + '></div>').join('') + '</div>';
-  }
-
-  function calcArea() {
-    const type = document.getElementById('area-type').value;
-    const get = id => parseFloat(document.getElementById(id).value);
-    let html = '', summary = '';
-    if (type === 'walls') {
-      const l = get('ar-l'), w = get('ar-w'), h = get('ar-h'), wnd = get('ar-wnd') || 0;
-      if (!l || !w || !h) { alert('Заполните все поля'); return; }
-      const perimeter = 2 * (l + w);
-      const gross = perimeter * h;
-      const net = gross - wnd;
-      html = '<div class="result-card"><div class="result-label">Чистая площадь стен</div><div class="result-value">' + formatNumber(net) + '<span class="result-unit">м²</span></div><div class="result-detail">Периметр: ' + formatNumber(perimeter) + ' м · Общая: ' + formatNumber(gross) + ' м² · Вычтено: ' + wnd + ' м²</div></div>';
-      summary = 'Стены: ' + formatNumber(net) + ' м²';
-    } else if (type === 'floor') {
-      const l = get('ar-l'), w = get('ar-w');
-      if (!l || !w) { alert('Заполните все поля'); return; }
-      const area = l * w;
-      html = '<div class="result-card"><div class="result-label">Площадь</div><div class="result-value">' + formatNumber(area) + '<span class="result-unit">м²</span></div><div class="result-detail">Размер: ' + l + '×' + w + ' м</div></div>';
-      summary = 'Пол: ' + formatNumber(area) + ' м²';
-    } else if (type === 'roof') {
-      const l = get('ar-l'), w = get('ar-w'), h = get('ar-h'), ov = get('ar-ov') || 0;
-      if (!l || !w || !h) { alert('Заполните все поля'); return; }
-      const halfW = w / 2 + ov;
-      const slope = Math.sqrt(halfW * halfW + h * h);
-      const total = (l + 2 * ov) * slope * 2;
-      const angle = Math.atan(h / (w/2)) * 180 / Math.PI;
-      html = '<div class="result-card"><div class="result-label">Площадь кровли (2 ската)</div><div class="result-value">' + formatNumber(total) + '<span class="result-unit">м²</span></div><div class="result-detail">Угол наклона: ' + formatNumber(angle, 1) + '° · Длина ската: ' + formatNumber(slope) + ' м</div></div>';
-      summary = 'Кровля: ' + formatNumber(total) + ' м²';
-    } else if (type === 'room') {
-      const l = get('ar-l'), w = get('ar-w'), h = get('ar-h');
-      if (!l || !w || !h) { alert('Заполните все поля'); return; }
-      const vol = l * w * h;
-      html = '<div class="result-card"><div class="result-label">Объём помещения</div><div class="result-value">' + formatNumber(vol) + '<span class="result-unit">м³</span></div><div class="result-detail">Площадь пола: ' + formatNumber(l*w) + ' м² · Размер: ' + l + '×' + w + '×' + h + ' м</div></div>';
-      summary = 'Помещение: ' + formatNumber(vol) + ' м³';
-    } else if (type === 'pit') {
-      const lt = get('ar-l'), wt = get('ar-w'), lb = get('ar-lb'), wb = get('ar-wb'), h = get('ar-h');
-      if (!lt || !wt || !lb || !wb || !h) { alert('Заполните все поля'); return; }
-      const vol = (h / 6) * (lt * wt + lb * wb + (lt + lb) * (wt + wb));
-      html = '<div class="result-card"><div class="result-label">Объём котлована</div><div class="result-value">' + formatNumber(vol) + '<span class="result-unit">м³</span></div><div class="result-detail">По формуле усечённой пирамиды · Глубина: ' + h + ' м</div></div>';
-      summary = 'Котлован: ' + formatNumber(vol) + ' м³';
-    }
-    showResult('area-result', html, 'Площади', 'Площади', summary);
-  }
-
-  let estRowId = 0;
-  function addEstimateRow() {
-    estRowId++;
-    const row = document.createElement('div');
-    row.className = 'estimate-row';
-    row.innerHTML = '<input type="text" placeholder="Наименование" class="est-name"><input type="number" placeholder="1" step="any" class="est-qty" value="1" oninput="updateEstimateRowSum(this)"><input type="text" placeholder="шт" class="est-unit" value="шт"><input type="number" placeholder="0" step="any" class="est-price" oninput="updateEstimateRowSum(this)"><input type="text" readonly class="est-sum" value="0" style="background: #f9fafb; color: #666;"><button class="remove-btn" onclick="this.parentElement.remove()">×</button>';
-    document.getElementById('estimate-rows').appendChild(row);
-  }
-  function updateEstimateRowSum(input) {
-    const row = input.closest('.estimate-row');
-    const qty = parseFloat(row.querySelector('.est-qty').value) || 0;
-    const price = parseFloat(row.querySelector('.est-price').value) || 0;
-    row.querySelector('.est-sum').value = (qty * price).toLocaleString('ru-RU');
-  }
-  function calcEstimate() {
-    const rows = document.querySelectorAll('#estimate-rows .estimate-row');
-    let items = [], total = 0;
-    rows.forEach(r => {
-      const name = r.querySelector('.est-name').value || 'Без наименования';
-      const qty = parseFloat(r.querySelector('.est-qty').value) || 0;
-      const unit = r.querySelector('.est-unit').value || 'шт';
-      const price = parseFloat(r.querySelector('.est-price').value) || 0;
-      const sum = qty * price;
-      if (qty > 0 && price > 0) { items.push({ name, qty, unit, price, sum }); total += sum; }
-    });
-    const work = parseFloat(document.getElementById('est-work').value) || 0;
-    const extra = parseFloat(document.getElementById('est-extra').value) || 0;
-    const grand = total + work + extra;
-    if (items.length === 0 && work === 0 && extra === 0) { alert('Добавьте хотя бы одну позицию'); return; }
-    const itemsHtml = items.map(i => '<div class="flex justify-between text-sm py-2" style="border-bottom: 1px solid #f5f5f5;"><div class="text-gray-700">' + i.name + ' <span class="text-gray-400">(' + i.qty + ' ' + i.unit + ' × ' + i.price.toLocaleString('ru-RU') + ' руб.)</span></div><div class="font-medium">' + i.sum.toLocaleString('ru-RU') + ' руб.</div></div>').join('');
-    showResult('est-result', '<div class="result-card"><div class="result-label">Материалы</div>' + (itemsHtml || '<div class="text-sm text-gray-400">—</div>') + '<div class="flex justify-between text-sm py-2 mt-2" style="border-top: 1px solid #e5e5e5;"><span class="text-gray-600">Работа</span><span class="font-medium">' + work.toLocaleString('ru-RU') + ' руб.</span></div><div class="flex justify-between text-sm py-2"><span class="text-gray-600">Доп. расходы</span><span class="font-medium">' + extra.toLocaleString('ru-RU') + ' руб.</span></div><div class="result-price"><span class="result-price-label" style="font-size: 1rem; font-weight: 500;">Итого</span><span class="result-price-value" style="font-size: 1.75rem;">' + grand.toLocaleString('ru-RU') + ' руб.</span></div></div>', 'Смета', 'Смета', 'Итого: ' + grand.toLocaleString('ru-RU') + ' руб.');
-  }
-
-  const units = {
-    length: { 'мм': 0.001, 'см': 0.01, 'дм': 0.1, 'м': 1, 'км': 1000, 'дюйм': 0.0254, 'фут': 0.3048, 'ярд': 0.9144, 'миля': 1609.344 },
-    area: { 'мм²': 0.000001, 'см²': 0.0001, 'м²': 1, 'сотка': 100, 'га': 10000, 'км²': 1000000 },
-    volume: { 'см³': 0.000001, 'мл': 0.000001, 'л': 0.001, 'дм³': 0.001, 'м³': 1 },
-    mass: { 'мг': 0.000001, 'г': 0.001, 'кг': 1, 'ц': 100, 'т': 1000 }
-  };
-  function updateConvUnits() {
-    const type = document.getElementById('conv-type').value;
-    const list = Object.keys(units[type]);
-    const fromSel = document.getElementById('conv-from');
-    const toSel = document.getElementById('conv-to');
-    fromSel.innerHTML = list.map(u => '<option value="' + u + '">' + u + '</option>').join('');
-    toSel.innerHTML = list.map(u => '<option value="' + u + '">' + u + '</option>').join('');
-    if (list.length > 1) toSel.value = list[1];
-  }
-  function calcConvert() {
-    const type = document.getElementById('conv-type').value;
-    const from = document.getElementById('conv-from').value;
-    const to = document.getElementById('conv-to').value;
-    const val = parseFloat(document.getElementById('conv-val').value);
-    if (isNaN(val)) { alert('Введите число'); return; }
-    const result = (val * units[type][from]) / units[type][to];
-    showResult('conv-result', '<div class="result-card"><div class="result-label">Результат</div><div class="result-value">' + formatNumber(result, 4) + '<span class="result-unit">' + to + '</span></div><div class="result-detail">' + val + ' ' + from + ' = ' + formatNumber(result, 4) + ' ' + to + '</div></div>', 'Единицы', 'Единицы', val + ' ' + from + ' → ' + formatNumber(result, 4) + ' ' + to);
-  }
-
-  function updateGeoInputs() {
-    const type = document.getElementById('geo-type').value;
-    const box = document.getElementById('geo-inputs');
-    const configs = {
-      roof: [{ id: 'geo-w', label: 'Ширина дома, м', ph: '8', type: 'number' }, { id: 'geo-h', label: 'Высота конька, м', ph: '3', type: 'number' }],
-      diag: [{ id: 'geo-a', label: 'Длина фундамента, м', ph: '10', type: 'number' }, { id: 'geo-b', label: 'Ширина фундамента, м', ph: '8', type: 'number' }],
-      mix: [{ id: 'geo-cem', label: 'Цемент, кг', ph: '50', type: 'number' }, { id: 'geo-ratio', label: 'Пропорция (цемент:песок)', ph: '1:4', val: '1:4', type: 'text' }]
-    };
-    box.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
-      configs[type].map(c => '<div><label class="form-label">' + c.label + '</label><input type="' + c.type + '" class="form-input" id="' + c.id + '" placeholder="' + c.ph + '"' + (c.type === 'number' ? ' step="0.01"' : '') + (c.val ? ' value="' + c.val + '"' : '') + '></div>').join('') + '</div>';
-  }
-  function calcGeo() {
-    const type = document.getElementById('geo-type').value;
-    const get = id => parseFloat(document.getElementById(id).value);
-    let html = '', summary = '';
-    if (type === 'roof') {
-      const w = get('geo-w'), h = get('geo-h');
-      if (!w || !h) { alert('Заполните все поля'); return; }
-      const halfW = w / 2;
-      const slope = Math.sqrt(halfW * halfW + h * h);
-      const angle = Math.atan(h / halfW) * 180 / Math.PI;
-      html = '<div class="result-card"><div class="result-label">Угол наклона ската</div><div class="result-value">' + formatNumber(angle, 1) + '<span class="result-unit">°</span></div><div class="result-detail">Длина стропила: ' + formatNumber(slope) + ' м</div></div>';
-      summary = 'Крыша: угол ' + formatNumber(angle, 1) + '°';
-    } else if (type === 'diag') {
-      const a = get('geo-a'), b = get('geo-b');
-      if (!a || !b) { alert('Заполните все поля'); return; }
-      const diag = Math.sqrt(a * a + b * b);
-      html = '<div class="result-card"><div class="result-label">Диагональ фундамента</div><div class="result-value">' + formatNumber(diag) + '<span class="result-unit">м</span></div><div class="result-detail">a² + b² = c² · ' + a + '² + ' + b + '² = ' + formatNumber(a*a + b*b) + '</div></div>';
-      summary = 'Диагональ: ' + formatNumber(diag) + ' м';
-    } else if (type === 'mix') {
-      const cem = get('geo-cem');
-      const ratio = document.getElementById('geo-ratio').value;
-      if (!cem || !ratio.includes(':')) { alert('Введите корректные данные'); return; }
-      const parts = ratio.split(':').map(s => parseFloat(s.trim()));
-      if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) { alert('Пропорция должна быть вида 1:4'); return; }
-      const sand = cem * (parts[1] / parts[0]);
-      const water = cem * 0.5;
-      html = '<div class="result-card"><div class="result-label">Пропорция ' + ratio + '</div><div class="grid grid-cols-3 gap-3 mt-3"><div class="p-3 border border-gray-200 rounded-lg"><div class="text-xs text-gray-500">Цемент</div><div class="text-lg font-semibold mt-1">' + cem + ' кг</div></div><div class="p-3 border border-gray-200 rounded-lg"><div class="text-xs text-gray-500">Песок</div><div class="text-lg font-semibold mt-1">' + formatNumber(sand, 1) + ' кг</div></div><div class="p-3 border border-gray-200 rounded-lg"><div class="text-xs text-gray-500">Вода</div><div class="text-lg font-semibold mt-1">' + formatNumber(water, 1) + ' л</div></div></div></div>';
-      summary = 'Раствор ' + ratio + ': ' + cem + ' кг цемента';
-    }
-    showResult('geo-result', html, 'Геометрия', 'Геометрия', summary);
-  }
-
-  function showResult(containerId, html, type, title, summary) {
-    const container = document.getElementById(containerId);
-    if (container) {
-      container.innerHTML = html;
-      saveToHistory(type, title, summary);
-    }
-  }
-
-  // Инициализация
-  document.addEventListener('DOMContentLoaded', () => {
-    const clearBtn = document.getElementById('clearHistoryBtn');
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        const history = JSON.parse(localStorage.getItem('stroy_history') || '[]');
-        if (history.length === 0) { showToast('История уже пуста'); return; }
-        openModal('Очистить историю?', 'Все сохранённые расчёты будут удалены.', () => {
-          try { localStorage.removeItem('stroy_history'); } catch (e) {}
-          renderHistory();
-          showToast('История очищена');
-        });
-      });
-    }
-    loadCart();
-    loadCustomMaterials();
-    updateCartCount();
-  });
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+} else {
+    initAll();
+}
 </script>
-
 </body>
 </html>
